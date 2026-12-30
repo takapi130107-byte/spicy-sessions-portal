@@ -253,6 +253,23 @@
       .iv-digest ul b{color:var(--ink)}
       .iv-digest .src{font-size:.84rem;font-weight:900}
 
+      /* page guide + pagers */
+      section{scroll-margin-top:64px}
+      .anchor{scroll-margin-top:76px}
+      .toc{border-bottom:1px solid var(--line);background:var(--surface)}
+      .toc .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:14px;padding-bottom:14px}
+      .toc .toc-k{font-family:"Oswald",sans-serif;font-size:.74rem;letter-spacing:.14em;color:var(--spice);font-weight:600;margin-right:6px}
+      .toc a{color:var(--ink2);text-decoration:none;font-size:.86rem;font-weight:700;padding:6px 12px;border:1px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;background:var(--bg)}
+      .toc a:hover{border-color:var(--spice);color:var(--spice)}
+      .toc a b{color:var(--spice);font-family:"Oswald",sans-serif;font-weight:600;margin-right:6px;font-size:.78rem}
+      .pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:20px 0 4px}
+      .pager button{font-family:inherit;font-weight:700;font-size:.88rem;min-width:2.6rem;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+      .pager button:hover:not(:disabled){border-color:var(--spice);color:var(--spice)}
+      .pager button[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .pager button:disabled{opacity:.38;cursor:default}
+      .pager .pinfo{font-size:.84rem;color:var(--ink2);font-weight:700;margin:0 4px;white-space:nowrap}
+      .pager .pellip{color:var(--ink2);font-size:.84rem;padding:0 2px}
+
       footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink2);font-size:.85rem}
       footer .disc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
       footer p{margin:0 0 8px}
@@ -301,6 +318,19 @@
       </div>
     </div>
 
+    <nav class="toc" aria-label="ページ案内">
+      <div class="wrap">
+        <span class="toc-k">ページ案内</span>
+        <a href="#about"><b>01</b>番組について</a>
+        <a href="#episodes"><b>02</b>放送回インデックス</a>
+        <a href="#live"><b>03</b>THE LIVE 2026</a>
+        <a href="#ivDigestHead"><b>04</b>インタビュー記事の見どころ</a>
+        <a href="#ivSongsHead"><b>05</b>曲ごとの語り</a>
+        <a href="#archive"><b>06</b>歌唱アーカイブ</a>
+        <a href="#links"><b>07</b>公式リンク</a>
+      </div>
+    </nav>
+
     <main class="wrap">
       <section id="about">
         <div class="sec-head"><span class="no">01</span><h2>番組について</h2></div>
@@ -331,13 +361,13 @@
             <span class="role">MC</span>
             <h3>黒沢 薫</h3>
             <p class="aff">ゴスペラーズ</p>
-            <p>番組の企画段階から関わるMCで、シェイカーも担当。乃木坂46・5期生ライブで中西の歌声を聴き、<b>「アイドルではなくアーティストの歌い方をしている」</b>と惚れ込んでMCに一択で指名したのが番組の始まりです。セッションでは歌割りやハーモニーを主導し、中西への“無茶ぶり”も名物。カレーをこよなく愛し、エンディングでは毎回おすすめカレーが登場します。</p>
+            <p>番組の企画段階から関わるMC。乃木坂46・5期生ライブで中西の歌声を聴き、<b>「アイドルではなくアーティストの歌い方をしている」</b>と惚れ込んでMCに一択で指名したのが番組の始まりです。セッションでは歌割りやハーモニーを主導し、中西への“無茶ぶり”も名物。カレーをこよなく愛し、エンディングでは毎回おすすめカレーが登場します。</p>
           </article>
           <article class="mc">
             <span class="role">MC</span>
             <h3>中西 アルノ</h3>
             <p class="aff">乃木坂46（5期生）</p>
-            <p>タンバリン担当。初回収録が<b>人生初の生バンド歌唱</b>だったにもかかわらず、黒沢のアドバイスをその場でものにする吸収の速さで共演者を驚かせました。各回の締めのソロ歌唱が名物で、第1回の「丸ノ内サディスティック」から、家入レオ「Silly」、aiko「カブトムシ」まで、回を重ねるごとの成長そのものが番組の見どころになっています。</p>
+            <p>初回収録が<b>人生初の生バンド歌唱</b>だったにもかかわらず、黒沢のアドバイスをその場でものにする吸収の速さで共演者を驚かせました。各回の締めのソロ歌唱が名物で、第1回の「丸ノ内サディスティック」から、家入レオ「Silly」、aiko「カブトムシ」まで、回を重ねるごとの成長そのものが番組の見どころになっています。</p>
           </article>
         </div>
 
@@ -351,11 +381,12 @@
 
       <section id="episodes">
         <div class="sec-head"><span class="no">02</span><h2>放送回インデックス</h2></div>
-        <p class="sec-sub">第1回（2023年12月）から第33回（2026年12月）まで、全放送回とゲストの一覧です。各回を開くと、その回で披露された全曲が見られます。第23回はTHE LIVE完全版のため楽曲は第21・22回に収録しています。</p>
+        <p class="sec-sub">第1回（2023年12月）から第33回（2026年12月）まで、全放送回とゲストの一覧です。各回を開くと、その回で披露された全曲が見られます。第23回はTHE LIVE完全版のため楽曲は第21・22回に収録しています。放送回は1ページ10回分ずつに分けて表示しています。ページの切り替えは一覧の下のページ送りからどうぞ。</p>
         <div class="ep-tools">
           <input type="search" id="epSearch" placeholder="ゲスト名・曲名で絞り込む（例：家入レオ、鱗、Die With A Smile）" aria-label="放送回をゲスト名・曲名で検索" />
         </div>
         <div id="epList"></div>
+        <div class="pager" id="epPager" aria-label="放送回インデックスのページ送り"></div>
       </section>
 
       <section id="live">
@@ -415,13 +446,22 @@
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001393.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>THE LIVE 2025 第2部レポート</b><span>「思い出が止まらなくなる」「ロマン」など初ライブ後半の記録</span></a>
           <a class="iv-src" href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT001385A000003065" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第10弾（THE LIVE 2025 第1部）</b><span>「獣ゆく細道」「ラブ・ストーリーは突然に」のMCインタビュー</span></a>
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001240.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第2弾（第4・5回）</b><span>May J.「First Love」、川崎鷹也「魔法の絨毯」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://zaikei.co.jp/releases/2521262/" target="_blank" rel="noopener"><span class="k">収録レポート</span><b>レポート第3弾（第6・7回）</b><span>Ms.OOJA「Feel Special」、根本要「木蘭の涙」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001290.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第4弾（第9・10回）</b><span>SIRUP「Superstition」、夏川りみ「涙そうそう」などの収録レポート＆MCインタビュー</span></a>
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001309.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第5弾（第11・12回）</b><span>リトグリ「カブトムシ」、Tani Yuuki「Silly」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://zaikei.co.jp/releases/2818383/" target="_blank" rel="noopener"><span class="k">収録レポート</span><b>レポート第6弾（第13・14回）</b><span>佐藤竹善「Hotel California」「Rise」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT001331A000003065" target="_blank" rel="noopener"><span class="k">収録レポート</span><b>レポート第7弾（第15・16回）</b><span>一青窈「耳をすます」「赤いスイートピー」などの収録レポート＆MCインタビュー</span></a>
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001354.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第9弾（第19・20回）</b><span>「APT.」「ネーブルオレンジ」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://news.nifty.com/article/economy/business/12365-4988443/" target="_blank" rel="noopener"><span class="k">収録レポート</span><b>レポート第12弾（第24回）</b><span>武田と哲也「LA・LA・LA LOVE SONG」「シンデレラボーイ」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT001411A000003065" target="_blank" rel="noopener"><span class="k">収録レポート</span><b>レポート第13弾（第25回）</b><span>吉柳咲良「Bad Gyal」「さよならの向う側」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001416.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第14弾（第26回）</b><span>鈴木愛理「NO.1」「せっかちなかたつむり」「帰ろう」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001424.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第15弾（第27回）</b><span>majiko「クライクライ」「ミカヅキ」などの収録レポート＆MCインタビュー</span></a>
+          <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001451.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第17弾（第29回）</b><span>KAZ「誰より好きなのに」「SWEET MEMORIES」などの収録レポート＆MCインタビュー</span></a>
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001458.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第18弾（第30回）</b><span>辰巳ゆうと「天城越え」「恋をしたから」などの収録レポート＆MCインタビュー</span></a>
         </div>
-        <h3 class="iv-digest-head">インタビュー記事の見どころ</h3>
-        <p class="iv-digest-sub">代表的な記事について、そこで語られた内容の要点をご紹介します。気になる記事は出典リンクから全文もあわせてお楽しみください。</p>
-        <div class="iv-digests">
+        <h3 class="iv-digest-head anchor" id="ivDigestHead">インタビュー記事の見どころ</h3>
+        <p class="iv-digest-sub">公式の収録レポート＆MCインタビュー全記事について、そこで語られた内容の要点をご紹介します。1ページ6記事ずつに分けて表示しています。気になる記事は出典リンクから全文もあわせてお楽しみください。</p>
+        <div class="iv-digests" id="digestGrid">
           <article class="iv-digest">
             <span class="k">ORICON ― 第17・18回 収録後インタビュー</span>
             <h3>「歌えるようになるまで待っていた曲」と、聴き方が変わった転機</h3>
@@ -498,19 +538,149 @@
             </ul>
             <a class="src" href="https://prtimes.jp/main/html/rd/p/000001309.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第5弾・MCインタビュー（第11・12回） →</a>
           </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第2弾（第4・5回）</span>
+            <h3>MC指名の原点と、ゲストへのリスペクト</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・May J.・川崎鷹也</p>
+            <ul>
+              <li><b>「First Love」</b>では、May J.さんと中西さんがメインで歌い、黒沢さんが随所にハモリを加えた流麗なハーモニーが紹介されます。この曲を歌う中西さんの姿が、黒沢さんが中西さんにMCをお願いするきっかけになったことにも触れられています。</li>
+              <li><b>「Endless Love」</b>は、黒沢さんが「カバーにあたって過去1番練習した」と明かした曲。ゲストと本気で向き合う姿勢が伝わってきます。</li>
+              <li><b>「魔法の絨毯」</b>は、黒沢さんが「川崎鷹也くんを知ったきっかけの曲。どうしても一緒に歌いたくて」と選んだセッション。歌う前に歌詞について質問するなど、ゲストへのリスペクトが感じられる場面も伝えられます。</li>
+              <li>中西さんはこの頃、ハモリを感覚的に掴めるようになってきたことや、すごい歌い手ばかりの環境で度胸が培われていることを語っています。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001240.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第2弾・MCインタビュー（第4・5回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">収録レポート ― レポート第3弾（第6・7回）</span>
+            <h3>3人で相談して作るハーモニーと、レジェンドを迎えた回</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・Ms.OOJA・根本要</p>
+            <ul>
+              <li><b>「Feel Special」</b>は、Ms.OOJAさんが推しているTWICEの曲を3人でセッションした1曲。黒沢さんがJ.Y. Parkさんのセルフカバーバージョンの要素を入れる提案をし、ボーカル陣3人でパート分けやハモリを相談する様子が詳しく紹介されます。歌い終えた中西さんは「お二人が歌っている時、横で声を出したくなった」と瞳を輝かせていたといいます。</li>
+              <li><b>「Wherever you are」</b>の中西さんのソロでは、後半のロングトーンの最中にオクターブを上げて歌い、観客を沸かせたことが伝えられます。</li>
+              <li><b>「木蘭の涙」</b>は、ゴスペラーズが尊敬するレジェンド・根本要さんを迎えた回の楽曲披露。黒沢さんはこの回のテーマを「アルノさんをどこまで巻き込めるか」とMCインタビューで語っています。</li>
+            </ul>
+            <a class="src" href="https://zaikei.co.jp/releases/2521262/" target="_blank" rel="noopener">出典：レポート第3弾・MCインタビュー（第6・7回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第4弾（第9・10回）</span>
+            <h3>バンドと一緒に緩急を作れるようになった節目</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・SIRUP・夏川りみ</p>
+            <ul>
+              <li><b>「真夜中のドア〜Stay With Me」</b>は第10回の締めを飾った中西さんのソロ歌唱。MCインタビューでは、10回目の収録でバンドの音と一緒に曲の緩急を作っている感覚が身についてきたと中西さんが語っています。</li>
+              <li><b>「涙そうそう」</b>では、夏川りみさんが三線を弾きながら披露したことが紹介されます。</li>
+              <li><b>「Beauty and the Beast」</b>は、第8回の生ピアノSPでピアノ伴奏だけで歌った同曲を、第9回では黒沢さん×中西さんのデュエットとして披露した再演として位置づけられています。</li>
+              <li>黒沢さんがゲストをスパイスに例える恒例のトークも、この2回の見どころとして紹介されます。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001290.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第4弾・MCインタビュー（第9・10回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">収録レポート ― レポート第6弾（第13・14回）</span>
+            <h3>百戦錬磨のボーカリスト同士のセッション</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・佐藤竹善</p>
+            <ul>
+              <li><b>「Hotel California」</b>は、佐藤竹善さんが毎朝歌ってから登校していたという思い出の曲を、3人で歌唱することになった経緯が紹介されます。</li>
+              <li><b>「Rise」</b>は、黒沢さんが佐藤さんと一緒に歌いたい曲としてセレクトした、SING LIKE TALKINGの代表曲です。</li>
+              <li><b>「Oh! Yeah!」</b>では、百戦錬磨のボーカリスト同士のアドリブ合戦が見どころとして挙げられます。</li>
+              <li><b>「フラレガイガール」</b>の中西さんのソロは、歌詞に感情を込める表現にこれまでにないアプローチでスキルの幅を見せたと評されています。なお2025年最初の収録は、いつものスタジオを飛び出してJ:COM浦安音楽ホールで行われました。</li>
+            </ul>
+            <a class="src" href="https://zaikei.co.jp/releases/2818383/" target="_blank" rel="noopener">出典：レポート第6弾・MCインタビュー（第13・14回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">収録レポート ― レポート第7弾（第15・16回）</span>
+            <h3>熱望がかなったゲストと、言葉を届ける歌</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・一青窈</p>
+            <ul>
+              <li><b>「耳をすます」</b>は、一青窈さんが「SNSに傷ついても大丈夫、世界は広い、元気になってほしいと思って」という言葉とともに披露したことが紹介されます。中西さんの熱望がかなったゲスト出演でした。</li>
+              <li><b>「If I Ain't Got You」</b>は、黒沢さんが「一青さんとR＆Bを歌ってみたい」と選んだセッション曲として紹介されます。</li>
+              <li><b>「赤いスイートピー」</b>は中西さんのソロ歌唱曲として紹介され、「アイドルの枠を超えた名曲」を歌う姿が伝えられます。</li>
+            </ul>
+            <a class="src" href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT001331A000003065" target="_blank" rel="noopener">出典：レポート第7弾・MCインタビュー（第15・16回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">収録レポート ― レポート第12弾（第24回）</span>
+            <h3>ゴスペラーズのメンバーを迎えた、夢の回</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・武田と哲也</p>
+            <ul>
+              <li><b>「LOVE SHOT (deuce)」</b>では、武田と哲也のお2人がテニスラケットを持って登場し披露した様子が紹介されます。黒沢さんは「ゴスペラーズのメンバーを番組に出したいとずっと思っていたから、夢が叶った」と語ったといいます。</li>
+              <li><b>「LA・LA・LA LOVE SONG」</b>の4人セッションでは、村上てつやさんの「まっすぐに盛り上がれる曲」という言葉や、黒沢さんによる「アルノ・キャンベル」という命名が紹介され、中西さんは「3人がすごく引っ張ってくださって、自分なりに今までにないグルーヴが出せました」と感想を語っています。</li>
+              <li><b>「シンデレラボーイ」</b>はMCインタビューで取り上げられた中西さんのソロ歌唱。「高音のシャウトがカッコ良かった」という問いに、中西さんは「その歌の世界の人として、いかにいられるかを心がけている」と答えています。</li>
+              <li><b>「渋谷で5時」</b>では、村上さんがアレンジのリクエストを次々と出し、天井からミラーボールまで降りてくる中で披露された様子が詳しく紹介されます。</li>
+            </ul>
+            <a class="src" href="https://news.nifty.com/article/economy/business/12365-4988443/" target="_blank" rel="noopener">出典：レポート第12弾・MCインタビュー（第24回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">収録レポート ― レポート第13弾（第25回）</span>
+            <h3>「伝説のアイドル」同士のセッション</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・吉柳咲良</p>
+            <ul>
+              <li><b>「Bad Gyal」</b>は、吉柳咲良さんが「自分の内側にある思いを壊す。新しい自分を肯定する曲」と紹介して歌唱したことが伝えられ、黒沢さんの「カッコいい！」、中西さんの「レンジの広さがやばいです。しびれました」という反応も紹介されます。</li>
+              <li><b>「さよならの向う側」</b>は、中西さんの大ファンである吉柳さんが「伝説のアイドル（＝山口百恵）と伝説のアイドル（＝中西アルノ）」と熱弁して選んだセッション曲。2人で歌割りを決めていく様子も伝えられます。</li>
+              <li><b>「とびら開けて」</b>では、吉柳さんと黒沢さんのセッションとして、黒沢さんがイントロの台詞に珍しく迷いを見せ、観客の反応を見ながら着地点を探していく様子が紹介されます。</li>
+            </ul>
+            <a class="src" href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT001411A000003065" target="_blank" rel="noopener">出典：レポート第13弾・MCインタビュー（第25回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第14弾（第26回）</span>
+            <h3>歌いたかった曲を歌える貴重さと、ユニゾンの強さ</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・鈴木愛理</p>
+            <ul>
+              <li><b>「NO.1」</b>では、鈴木愛理さんが中西さんの歌をよく聴いてくれていて、「アルノちゃんの声で、ここを歌ってるのを聴きたい」と歌割りを振ってくれたことが明かされます。黒沢さんは「自分の予想を超えたハマり具合だった」と評し、ハモリよりもユニゾンの強さを活かした組み立ても語られます。</li>
+              <li><b>「せっかちなかたつむり」</b>は、鈴木さんが「いつもカッコいいアルノちゃんの、可愛い姿を観たい」と選んだ乃木坂46の曲。中西さんは「自分がずっとやってみたかった曲を歌えるタイミングって、すごく貴重」と語り、客席と一緒にコールで盛り上がるセッションになりました。</li>
+              <li><b>「瞬き」</b>で鈴木さんは、黒沢さんのコーラスを「傘を差してもらっている気持ちになりました」と表現。中西さんは「2人の歌の説得力がすごくて。人の心を救ってくれるような歌だった」とコメントしています。</li>
+              <li><b>「帰ろう」</b>は黒沢さんのソロ歌唱。「今の世情の中で、この歌詞は響く。実際、僕自身にも響いた」と語り、言葉を届けるためにテンポを落とし、アカペラで歌うパートを長くする挑戦をしたことが明かされます。収録ではMC2人への誕生日サプライズもありました。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001416.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第14弾・MCインタビュー（第26回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第15弾（第27回）</span>
+            <h3>熱望のゲストと、「刺激」としての番組</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・majiko</p>
+            <ul>
+              <li><b>「クライクライ」</b>はmajikoさんの楽曲披露。この回は、中西さんが「ぜひ来てほしい」と熱望していたゲストの回として紹介されます。</li>
+              <li><b>「ミュージック・アワー」</b>はmajikoさん×黒沢さんのセッション。MCインタビューで黒沢さんは「僕にとっての刺激がこの番組」と語っています。</li>
+              <li><b>「ミカヅキ」</b>は第27回の締めを飾った中西さんのソロ歌唱（さユりのカバー）。収録後インタビューで中西さんは、ゲストへの感謝を「大切な曲をここに持ってきてくれて嬉しい」と語っています。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001424.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第15弾・MCインタビュー（第27回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第17弾（第29回）</span>
+            <h3>ウッドベースの特別アレンジと、念願の1曲</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・KAZ</p>
+            <ul>
+              <li><b>「Beautiful Sunrise」</b>は、KAZさんが「憂鬱な朝。そんな時に自分を高めるのが音楽だった。皆さんの朝を素敵にできるようにと思って作った」と紹介し、アコースティックギターを弾きながら披露したことが伝えられます。</li>
+              <li><b>「誰より好きなのに」</b>では、KAZさんが「女性の気持ちを知るために女性アーティストを聴いた」と選曲の背景を語り、黒沢さんが「古内東子さんは、アルノさん声合うよね」と応じたやり取りが紹介されます。</li>
+              <li><b>「最後の雨」</b>は、黒沢さんがKAZさんと一緒に歌いたいとリクエストした曲。中西さんは「『最後の雨』は番組でずっと聴きたいと思っていた。念願が叶って嬉しい」とコメントしています。</li>
+              <li><b>「SWEET MEMORIES」</b>では、ベーシストがウッドベースに持ち替えた特別なアレンジで中西さんが歌い、スタジオがライブハウスのような空間に変わったことが伝えられます。黒沢さんは「声を張るのを封印。それに合わせたバンドの大人な演奏」と、中西さんとバンドに賛辞を贈りました。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001451.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第17弾・MCインタビュー（第29回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第18弾（第30回）</span>
+            <h3>「新人演歌歌手の気持ちで」挑んだ名曲</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・辰巳ゆうと</p>
+            <ul>
+              <li><b>「天城越え」</b>はレポートの見出しにもなった、黒沢さんからのリクエスト曲。黒沢さんはMCインタビューで「天城越えは、新人演歌歌手の気持ちで」歌ったと語り、辰巳ゆうとさんが「好きすぎて本当に『天城越え』をしたことがある」と話したことも紹介されます。</li>
+              <li><b>「キセキ」</b>は、辰巳さんも黒沢さんも人前で歌うのは初めてという1曲。幼い頃に友人たちと歌っていた曲を、プロの歌い手として黒沢さんと歌うセッションになりました。</li>
+              <li><b>「恋をしたから」</b>は中西さんのソロ歌唱。選曲の理由を「最近は言葉を伝えていく歌を歌うのがマイブーム」と答えたことが紹介され、MCインタビューでも「身近なことを歌いたいと思うように（なった）」と語っています。</li>
+              <li><b>「ロンリー・ジェネレーション」</b>は辰巳さんの最新曲。黒沢さんの「フレッシュ！」、中西さんの「私が知ってる演歌が進化してると思いました」という反応も紹介されます。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001458.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第18弾・MCインタビュー（第30回） →</a>
+          </article>
         </div>
-        <h3 class="iv-digest-head">曲ごとの語り</h3>
-        <p class="iv-digest-sub">曲名やキーワードで絞り込むと、その曲について語られた内容が表示されます。</p>
+        <div class="pager" id="digestPager" aria-label="インタビュー記事の見どころのページ送り"></div>
+        <h3 class="iv-digest-head anchor" id="ivSongsHead">曲ごとの語り</h3>
+        <p class="iv-digest-sub">曲名やキーワードで絞り込むと、その曲について語られた内容が表示されます。1ページ12曲ずつに分けて表示しています。</p>
         <div class="iv-tools">
           <input type="search" id="ivSearch" placeholder="曲名・語り手・キーワードでインタビューを検索（例：鱗、中西アルノ、ハーモニー）" aria-label="インタビューを検索" />
         </div>
         <p class="arch-count" id="ivCount"></p>
         <div class="iv-grid" id="ivList"></div>
+        <div class="pager" id="ivPager" aria-label="曲ごとの語りのページ送り"></div>
       </section>
 
       <section id="archive">
         <div class="sec-head"><span class="no">05</span><h2>歌唱アーカイブ</h2></div>
-        <p class="sec-sub">番組とライブで披露された楽曲の全記録です。曲名・原曲アーティスト・ゲスト名で検索でき、歌唱形態でも絞り込めます。インタビューが掲載された曲には、下に「インタビュー」メモと出典リンクが付きます。新しい放送の楽曲は、下の「追加メモ」で記録用の文章を作成できます。</p>
+        <p class="sec-sub">番組とライブで披露された楽曲の全記録です。曲名・原曲アーティスト・ゲスト名で検索でき、歌唱形態でも絞り込めます。インタビューが掲載された曲には、下に「インタビュー」メモと出典リンクが付きます。楽曲は1ページ30曲ずつに分けて表示しています。新しい放送の楽曲は、下の「追加メモ」で記録用の文章を作成できます。</p>
         <div class="arch-tools">
           <input type="search" id="archSearch" placeholder="曲名・原曲アーティスト・ゲストで検索（例：鱗、椎名林檎、aiko）" aria-label="歌唱アーカイブを検索" />
           <div class="chips" id="archChips" role="group" aria-label="歌唱形態で絞り込み">
@@ -526,6 +696,7 @@
         </div>
         <p class="arch-count" id="archCount"></p>
         <div id="archList"></div>
+        <div class="pager" id="archPager" aria-label="歌唱アーカイブのページ送り"></div>
 
         <div class="addbox">
           <h3>アーカイブ追加メモを作る</h3>
@@ -955,7 +1126,12 @@
         {e:30,t:"キセキ",src:"rep18",who:"伊藤亜希レポート",note:"レポートでは、辰巳も黒沢も人前で歌うのは初めてという1曲として紹介されている。幼い頃に友人たちと歌っていた曲を、プロの歌い手として黒沢と歌うセッションになった。"},
         {e:30,t:"ボーイフレンド",src:"rep18",who:"伊藤亜希レポート",note:"辰巳ゆうと×中西アルノのセッション（aikoのカバー）として、第30回の収録レポートで取り上げられている。"},
         {e:30,t:"天城越え",src:"rep18",who:"黒沢薫・辰巳ゆうと",note:"レポート第18弾の見出しにもなった、黒沢からのリクエスト曲。黒沢はMCインタビューで「天城越えは、新人演歌歌手の気持ちで」歌ったと語り、レポートでは辰巳が「好きすぎて本当に『天城越え』をしたことがある」と話したことも紹介されている。"},
-        {e:30,t:"恋をしたから",src:"rep18",who:"中西アルノ",note:"レポートでは、中西が選曲の理由を「最近は言葉を伝えていく歌を歌うのがマイブーム」と答えたことが紹介されている。MCインタビューでも中西は「身近なことを歌いたいと思うように（なった）」と語っている。"}
+        {e:30,t:"恋をしたから",src:"rep18",who:"中西アルノ",note:"レポートでは、中西が選曲の理由を「最近は言葉を伝えていく歌を歌うのがマイブーム」と答えたことが紹介されている。MCインタビューでも中西は「身近なことを歌いたいと思うように（なった）」と語っている。"},
+        {e:26,t:"嘘だよ",src:"rep14",who:"伊藤亜希レポート",note:"鈴木愛理が「収録では初めて歌う」と紹介して披露した自身の楽曲。間奏中も表情を細かく変えて歌詞の世界を表現する歌唱に、中西は「いきなりクライマックスでした」と興奮気味に感想を述べた。"},
+        {e:26,t:"NO.1",src:"rep14",who:"中西アルノ・黒沢薫",note:"鈴木が中西とセッションしたいと選んだBoAのカバー。MCインタビューで中西は、鈴木が自分の歌をよく聴いてくれていて「アルノちゃんの声で、ここを歌ってるのを聴きたい」と歌割りを振ってくれたことが嬉しかったと語った。黒沢は「自分の予想を超えたハマり具合だった」と評し、ハモリよりもユニゾンの強さを活かした組み立ても明かされている。"},
+        {e:26,t:"瞬き",src:"rep14",who:"鈴木愛理・中西アルノ",note:"鈴木が大ファンだというback numberの曲を黒沢とセッション。鈴木は「黒沢さんにコーラスを入れていただいて、傘を差してもらっている気持ちになりました」と語り、中西は「2人の歌の説得力がすごくて。人の心を救ってくれるような歌だった」とコメントした。"},
+        {e:26,t:"せっかちなかたつむり",src:"rep14",who:"鈴木愛理・中西アルノ",note:"鈴木が「アルノちゃんの可愛い姿を観てみたい」と選んだ乃木坂46の曲。中西は「歌ったこと、ないんです。でも可愛い系の曲も好きなんですよ！」と笑顔を見せ、MCインタビューでは「自分がずっとやってみたかった曲を歌えるタイミングって、すごく貴重なんですよね」と語っている。客席と一緒にコールで盛り上がるセッションになった。"},
+        {e:26,t:"帰ろう",src:"rep14",who:"黒沢薫",note:"黒沢のソロ歌唱。黒沢は「今の世情の中で、この歌詞は響く。実際、僕自身にも響いた」と選曲理由を語り、言葉を届けるためにテンポを落とし、アカペラで歌うパートを長くする挑戦をしたことをMCインタビューで明かしている。中西は「黒沢さん節がありつつも、新しい黒沢さんがいて」と評した。"}
       ];
       var IV_MAP = {};
       INTERVIEWS.forEach(function(iv){ IV_MAP[iv.e + "|" + iv.t] = iv; });
@@ -973,6 +1149,35 @@
         return p[0] + "年" + (+p[1]) + "月" + (+p[2]) + "日（" + w + "）";
       }
       function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+      // ===== Pager helper =====
+      function buildPager(el, page, total, onGo){
+        if (!el) return;
+        if (total <= 1) { el.innerHTML = ""; return; }
+        var nums = [];
+        for (var i = 1; i <= total; i++) {
+          if (i === 1 || i === total || Math.abs(i - page) <= 1) nums.push(i);
+          else if (nums[nums.length - 1] !== "…") nums.push("…");
+        }
+        var h = '<button type="button" data-pg="prev"' + (page <= 1 ? " disabled" : "") + '>← 前へ</button>';
+        nums.forEach(function(n){
+          h += n === "…" ? '<span class="pellip">…</span>' : '<button type="button" data-pg="' + n + '"' + (n === page ? ' aria-current="page"' : "") + '>' + n + '</button>';
+        });
+        h += '<button type="button" data-pg="next"' + (page >= total ? " disabled" : "") + '>次へ →</button>';
+        h += '<span class="pinfo">' + page + ' / ' + total + ' ページ</span>';
+        el.innerHTML = h;
+        Array.prototype.forEach.call(el.querySelectorAll("button[data-pg]"), function(b){
+          b.addEventListener("click", function(){
+            var v = b.getAttribute("data-pg");
+            var np = v === "prev" ? page - 1 : v === "next" ? page + 1 : parseInt(v, 10);
+            if (np >= 1 && np <= total && np !== page) onGo(np);
+          });
+        });
+      }
+      function scrollToAnchor(id){
+        var t = document.getElementById(id);
+        if (t) t.scrollIntoView({ block: "start" });
+      }
 
       // ===== Hero stat =====
       document.getElementById("statSongs").textContent = SONGS.length + "曲";
@@ -994,27 +1199,31 @@
 
       // ===== Episodes =====
       var epList = document.getElementById("epList");
+      var epPager = document.getElementById("epPager");
+      var epPage = 1, epQuery = "";
+      var EP_PER = 10;
       function songsOf(n){ return SONGS.filter(function(s){ return s.e === n; }); }
-      function renderEpisodes(q){
-        q = (q || "").trim().toLowerCase();
-        var html = "", lastYear = "";
-        var shown = 0;
-        EPISODES.slice().reverse().forEach(function(ep){
-          var guest = ep[2];
-          if (q) {
-            var hit = guest.toLowerCase().indexOf(q) !== -1 || String(ep[0]).indexOf(q) !== -1;
-            if (!hit) {
-              hit = songsOf(ep[0]).some(function(s){
-                var iv = ivFor(s.e, s.t);
-                var hay = (s.t + " " + s.o + " " + s.s + " " + (iv ? iv.note + " " + iv.who : "")).toLowerCase();
-                return hay.indexOf(q) !== -1;
-              });
-            }
-            if (!hit) return;
-          }
-          shown++;
-          var year = ep[1].slice(0,4);
-          if (year !== lastYear) { html += '<div class="year-label">' + year + '</div>'; lastYear = year; }
+      function epMatches(ep, q){
+        if (!q) return true;
+        if (ep[2].toLowerCase().indexOf(q) !== -1 || String(ep[0]).indexOf(q) !== -1) return true;
+        return songsOf(ep[0]).some(function(s){
+          var iv = ivFor(s.e, s.t);
+          var hay = (s.t + " " + s.o + " " + s.s + " " + (iv ? iv.note + " " + iv.who : "")).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+      }
+      function renderEpisodes(){
+        var q = epQuery.trim().toLowerCase();
+        var matched = EPISODES.slice().reverse().filter(function(ep){ return epMatches(ep, q); });
+        var totalPages = Math.max(1, Math.ceil(matched.length / EP_PER));
+        if (epPage > totalPages) epPage = totalPages;
+        var start = (epPage - 1) * EP_PER;
+        var pageItems = matched.slice(start, start + EP_PER);
+        var html = "";
+        pageItems.forEach(function(ep, idx){
+          var year = ep[1].slice(0, 4);
+          var prev = start + idx - 1 >= 0 ? matched[start + idx - 1] : null;
+          if (!prev || prev[1].slice(0, 4) !== year) html += '<div class="year-label">' + year + '</div>';
           var tag = ep[3] ? '<span class="tag' + (ep[3] === "ライブ" ? " live" : "") + '">' + esc(ep[3]) + '</span>' : "";
           var songs = songsOf(ep[0]);
           var body = "";
@@ -1025,12 +1234,13 @@
               return '<li><span class="t">' + esc(s.t) + '</span>' + (iv ? '<span class="iv-badge">インタビューあり</span>' : "") + '<span class="o">' + esc(s.o) + '</span><span class="s">' + esc(s.s) + '</span>' + (iv ? ivHTML(iv) : "") + '</li>';
             }).join("") + '</ul>';
           }
-          html += '<details class="ep"><summary><span class="num">' + ep[0] + '</span><span class="main"><span class="guest">' + esc(guest) + '</span>' + tag + '</span><span class="date">' + fmtDate(ep[1]) + '</span><span class="plus">+</span></summary><div class="songs">' + body + '</div></details>';
+          html += '<details class="ep"><summary><span class="num">' + ep[0] + '</span><span class="main"><span class="guest">' + esc(ep[2]) + '</span>' + tag + '</span><span class="date">' + fmtDate(ep[1]) + '</span><span class="plus">+</span></summary><div class="songs">' + body + '</div></details>';
         });
-        epList.innerHTML = shown ? html : '<p class="empty">該当する放送回が見つかりませんでした。</p>';
+        epList.innerHTML = matched.length ? html : '<p class="empty">該当する放送回が見つかりませんでした。</p>';
+        buildPager(epPager, epPage, totalPages, function(np){ epPage = np; renderEpisodes(); scrollToAnchor("episodes"); });
       }
-      renderEpisodes("");
-      document.getElementById("epSearch").addEventListener("input", function(e){ renderEpisodes(e.target.value); });
+      renderEpisodes();
+      document.getElementById("epSearch").addEventListener("input", function(e){ epQuery = e.target.value; epPage = 1; renderEpisodes(); });
 
       // ===== Setlists =====
       var SETLISTS = {
@@ -1057,7 +1267,10 @@
       // ===== Archive =====
       var archList = document.getElementById("archList");
       var archCount = document.getElementById("archCount");
+      var archPager = document.getElementById("archPager");
       var curFilter = "all";
+      var archPage = 1;
+      var ARCH_PER = 30;
       function matchFilter(s){
         if (curFilter === "all") return true;
         if (curFilter === "aruno") return s.s.indexOf("中西アルノ") !== -1;
@@ -1074,21 +1287,26 @@
           var hay = (s.t + " " + s.o + " " + s.s + " " + (ep ? ep[2] : "") + " " + (iv ? iv.note + " " + iv.who : "")).toLowerCase();
           return hay.indexOf(q) !== -1;
         }).slice().reverse();
-        archCount.textContent = rows.length + "曲を表示中（全" + SONGS.length + "曲収録）";
-        if (!rows.length) { archList.innerHTML = '<p class="empty">該当する楽曲が見つかりませんでした。検索語を変えてみてください。</p>'; return; }
-        archList.innerHTML = rows.map(function(s){
+        var totalPages = Math.max(1, Math.ceil(rows.length / ARCH_PER));
+        if (archPage > totalPages) archPage = totalPages;
+        var pageRows = rows.slice((archPage - 1) * ARCH_PER, archPage * ARCH_PER);
+        archCount.textContent = rows.length + "曲が該当（全" + SONGS.length + "曲収録）" + (rows.length ? " ・ " + archPage + " / " + totalPages + " ページ目を表示中" : "");
+        if (!rows.length) { archList.innerHTML = '<p class="empty">該当する楽曲が見つかりませんでした。検索語を変えてみてください。</p>'; buildPager(archPager, 1, 1, function(){}); return; }
+        archList.innerHTML = pageRows.map(function(s){
           var ep = EP_BY_NUM[s.e];
           var iv = ivFor(s.e, s.t);
           return '<div class="song' + (s.c === "live" ? " live" : "") + '"><span class="epno">#' + s.e + '</span>' +
             '<div class="mid"><span class="t">' + esc(s.t) + '</span>' + (iv ? '<span class="iv-badge">インタビューあり</span>' : "") + ' <span class="o">' + esc(s.o) + '</span></div>' +
             '<div class="rt"><span class="s">' + esc(s.s) + '</span><br /><span class="cat">' + CAT_LABEL[s.c] + ' ・ ' + (ep ? fmtDate(ep[1]) : "") + '</span></div>' + (iv ? ivHTML(iv) : "") + '</div>';
         }).join("");
+        buildPager(archPager, archPage, totalPages, function(np){ archPage = np; renderArchive(); scrollToAnchor("archive"); });
       }
       renderArchive();
-      document.getElementById("archSearch").addEventListener("input", renderArchive);
+      document.getElementById("archSearch").addEventListener("input", function(){ archPage = 1; renderArchive(); });
       document.querySelectorAll("#archChips button").forEach(function(b){
         b.addEventListener("click", function(){
           curFilter = b.getAttribute("data-f");
+          archPage = 1;
           document.querySelectorAll("#archChips button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
           renderArchive();
         });
@@ -1098,7 +1316,10 @@
       (function(){
         var list = document.getElementById("ivList");
         var count = document.getElementById("ivCount");
+        var pager = document.getElementById("ivPager");
         var sorted = INTERVIEWS.slice().sort(function(a, b){ return b.e - a.e; });
+        var ivPage = 1;
+        var IV_PER = 12;
         function renderIv(){
           var q = document.getElementById("ivSearch").value.trim().toLowerCase();
           var rows = sorted.filter(function(iv){
@@ -1109,11 +1330,14 @@
             var hay = (iv.t + " " + iv.who + " " + iv.note + " " + (ep ? ep[2] : "") + " " + (song ? song.o + " " + song.s : "") + " " + IV_SOURCES[iv.src].label).toLowerCase();
             return hay.indexOf(q) !== -1;
           });
+          var totalPages = Math.max(1, Math.ceil(rows.length / IV_PER));
+          if (ivPage > totalPages) ivPage = totalPages;
+          var pageRows = rows.slice((ivPage - 1) * IV_PER, ivPage * IV_PER);
           count.textContent = q
             ? "「" + document.getElementById("ivSearch").value.trim() + "」に一致するインタビュー " + rows.length + "件（全" + sorted.length + "件中）"
             : sorted.length + "件のインタビュー（全" + SONGS.length + "曲中）を新しい放送回順に表示中";
-          if (!rows.length) { list.innerHTML = '<p class="empty">該当するインタビューが見つかりませんでした。検索語を変えてみてください。</p>'; return; }
-          list.innerHTML = rows.map(function(iv){
+          if (!rows.length) { list.innerHTML = '<p class="empty">該当するインタビューが見つかりませんでした。検索語を変えてみてください。</p>'; buildPager(pager, 1, 1, function(){}); return; }
+          list.innerHTML = pageRows.map(function(iv){
             var song = null;
             SONGS.forEach(function(s){ if (s.e === iv.e && s.t === iv.t) song = s; });
             var ep = EP_BY_NUM[iv.e];
@@ -1123,9 +1347,27 @@
               '<p style="margin:0 0 8px;font-size:.82rem">' + (ep ? esc(ep[2]) + ' ・ ' + fmtDate(ep[1]) : "") + (song ? ' ・ 歌唱：' + esc(song.s) : "") + '</p>' +
               '<a class="src" href="' + src.url + '" target="_blank" rel="noopener">出典：' + esc(src.label) + ' →</a></article>';
           }).join("");
+          buildPager(pager, ivPage, totalPages, function(np){ ivPage = np; renderIv(); scrollToAnchor("ivSongsHead"); });
         }
         renderIv();
-        document.getElementById("ivSearch").addEventListener("input", renderIv);
+        document.getElementById("ivSearch").addEventListener("input", function(){ ivPage = 1; renderIv(); });
+      })();
+
+      // ===== Interview digests pagination =====
+      (function(){
+        var grid = document.getElementById("digestGrid");
+        var pager = document.getElementById("digestPager");
+        if (!grid || !pager) return;
+        var items = Array.prototype.slice.call(grid.querySelectorAll(".iv-digest"));
+        var PER = 6, page = 1;
+        var totalPages = Math.max(1, Math.ceil(items.length / PER));
+        function render(){
+          items.forEach(function(it, i){
+            it.style.display = (i >= (page - 1) * PER && i < page * PER) ? "" : "none";
+          });
+          buildPager(pager, page, totalPages, function(np){ page = np; render(); scrollToAnchor("ivDigestHead"); });
+        }
+        render();
       })();
 
       // ===== Add-memo form =====
