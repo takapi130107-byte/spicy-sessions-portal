@@ -236,6 +236,9 @@
       .iv-src .k{font-family:"Oswald",sans-serif;font-size:.7rem;letter-spacing:.12em;color:var(--spice);font-weight:600}
       .iv-src b{display:block;font-size:.92rem;margin:2px 0}
       .iv-src span{font-size:.8rem;color:var(--ink2)}
+      .iv-badge{display:inline-block;font-size:.68rem;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--spice);color:var(--spice-ink);vertical-align:2px;margin-left:8px;white-space:nowrap}
+      .iv-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+      .iv-tools input[type="search"]{flex:1 1 240px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit}
 
       footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink2);font-size:.85rem}
       footer .disc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
@@ -337,7 +340,7 @@
         <div class="sec-head"><span class="no">02</span><h2>放送回インデックス</h2></div>
         <p class="sec-sub">第1回（2023年12月）から第33回（2026年12月）まで、全放送回とゲストの一覧です。各回を開くと、その回で披露された全曲が見られます。第23回はTHE LIVE完全版のため楽曲は第21・22回に収録しています。</p>
         <div class="ep-tools">
-          <input type="search" id="epSearch" placeholder="ゲスト名で絞り込む（例：家入レオ、K、松崎しげる）" aria-label="放送回をゲスト名で検索" />
+          <input type="search" id="epSearch" placeholder="ゲスト名・曲名で絞り込む（例：家入レオ、鱗、Die With A Smile）" aria-label="放送回をゲスト名・曲名で検索" />
         </div>
         <div id="epList"></div>
       </section>
@@ -399,6 +402,9 @@
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001393.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>THE LIVE 2025 第2部レポート</b><span>「思い出が止まらなくなる」「ロマン」など初ライブ後半の記録</span></a>
           <a class="iv-src" href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT001385A000003065" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第10弾（THE LIVE 2025 第1部）</b><span>「獣ゆく細道」「ラブ・ストーリーは突然に」のMCインタビュー</span></a>
         </div>
+        <div class="iv-tools">
+          <input type="search" id="ivSearch" placeholder="曲名・語り手・キーワードでインタビューを検索（例：鱗、中西アルノ、ハーモニー）" aria-label="インタビューを検索" />
+        </div>
         <p class="arch-count" id="ivCount"></p>
         <div class="iv-grid" id="ivList"></div>
       </section>
@@ -416,6 +422,7 @@
             <button data-f="session" aria-pressed="false">セッション</button>
             <button data-f="guest" aria-pressed="false">ゲスト楽曲</button>
             <button data-f="live" aria-pressed="false">ライブ</button>
+            <button data-f="iv" aria-pressed="false">インタビューあり</button>
           </div>
         </div>
         <p class="arch-count" id="archCount"></p>
@@ -799,7 +806,17 @@
         var shown = 0;
         EPISODES.slice().reverse().forEach(function(ep){
           var guest = ep[2];
-          if (q && guest.toLowerCase().indexOf(q) === -1 && String(ep[0]).indexOf(q) === -1) return;
+          if (q) {
+            var hit = guest.toLowerCase().indexOf(q) !== -1 || String(ep[0]).indexOf(q) !== -1;
+            if (!hit) {
+              hit = songsOf(ep[0]).some(function(s){
+                var iv = ivFor(s.e, s.t);
+                var hay = (s.t + " " + s.o + " " + s.s + " " + (iv ? iv.note + " " + iv.who : "")).toLowerCase();
+                return hay.indexOf(q) !== -1;
+              });
+            }
+            if (!hit) return;
+          }
           shown++;
           var year = ep[1].slice(0,4);
           if (year !== lastYear) { html += '<div class="year-label">' + year + '</div>'; lastYear = year; }
@@ -810,7 +827,7 @@
           if (songs.length) {
             body += '<ul>' + songs.map(function(s){
               var iv = ivFor(s.e, s.t);
-              return '<li><span class="t">' + esc(s.t) + '</span><span class="o">' + esc(s.o) + '</span><span class="s">' + esc(s.s) + '</span>' + (iv ? ivHTML(iv) : "") + '</li>';
+              return '<li><span class="t">' + esc(s.t) + '</span>' + (iv ? '<span class="iv-badge">インタビューあり</span>' : "") + '<span class="o">' + esc(s.o) + '</span><span class="s">' + esc(s.s) + '</span>' + (iv ? ivHTML(iv) : "") + '</li>';
             }).join("") + '</ul>';
           }
           html += '<details class="ep"><summary><span class="num">' + ep[0] + '</span><span class="main"><span class="guest">' + esc(guest) + '</span>' + tag + '</span><span class="date">' + fmtDate(ep[1]) + '</span><span class="plus">+</span></summary><div class="songs">' + body + '</div></details>';
@@ -832,7 +849,7 @@
         setBox.innerHTML = '<p style="margin:12px 0 2px;font-weight:900;font-size:.95rem">' + esc(info.label) + '</p><ol>' +
           songs.map(function(s){
             var iv = ivFor(s.e, s.t);
-            return '<li><div><span class="t">' + esc(s.t) + '</span><span class="o">' + esc(s.o) + '</span></div><span class="s">' + esc(s.s) + '</span>' + (iv ? ivHTML(iv) : "") + '</li>';
+            return '<li><div><span class="t">' + esc(s.t) + '</span>' + (iv ? '<span class="iv-badge">インタビューあり</span>' : "") + '<span class="o">' + esc(s.o) + '</span></div><span class="s">' + esc(s.s) + '</span>' + (iv ? ivHTML(iv) : "") + '</li>';
           }).join("") + '</ol>';
         document.getElementById("tabDay").setAttribute("aria-selected", key === "day" ? "true" : "false");
         document.getElementById("tabNight").setAttribute("aria-selected", key === "night" ? "true" : "false");
@@ -849,6 +866,7 @@
       function matchFilter(s){
         if (curFilter === "all") return true;
         if (curFilter === "aruno") return s.s.indexOf("中西アルノ") !== -1;
+        if (curFilter === "iv") return !!ivFor(s.e, s.t);
         return s.c === curFilter;
       }
       function renderArchive(){
@@ -867,7 +885,7 @@
           var ep = EP_BY_NUM[s.e];
           var iv = ivFor(s.e, s.t);
           return '<div class="song' + (s.c === "live" ? " live" : "") + '"><span class="epno">#' + s.e + '</span>' +
-            '<div class="mid"><span class="t">' + esc(s.t) + '</span> <span class="o">' + esc(s.o) + '</span></div>' +
+            '<div class="mid"><span class="t">' + esc(s.t) + '</span>' + (iv ? '<span class="iv-badge">インタビューあり</span>' : "") + ' <span class="o">' + esc(s.o) + '</span></div>' +
             '<div class="rt"><span class="s">' + esc(s.s) + '</span><br /><span class="cat">' + CAT_LABEL[s.c] + ' ・ ' + (ep ? fmtDate(ep[1]) : "") + '</span></div>' + (iv ? ivHTML(iv) : "") + '</div>';
         }).join("");
       }
@@ -886,17 +904,33 @@
         var list = document.getElementById("ivList");
         var count = document.getElementById("ivCount");
         var sorted = INTERVIEWS.slice().sort(function(a, b){ return b.e - a.e; });
-        count.textContent = sorted.length + "件の紐づけ（全" + SONGS.length + "曲中）を新しい放送回順に表示中";
-        list.innerHTML = sorted.map(function(iv){
-          var song = null;
-          SONGS.forEach(function(s){ if (s.e === iv.e && s.t === iv.t) song = s; });
-          var ep = EP_BY_NUM[iv.e];
-          var src = IV_SOURCES[iv.src];
-          return '<article class="iv-card' + (song && song.c === "live" ? " live" : "") + '"><div class="top"><span class="epno">#' + iv.e + '</span><h3>' + esc(iv.t) + '</h3><span class="who">' + esc(iv.who) + '</span></div>' +
-            '<p>' + esc(iv.note) + '</p>' +
-            '<p style="margin:0 0 8px;font-size:.82rem">' + (ep ? esc(ep[2]) + ' ・ ' + fmtDate(ep[1]) : "") + (song ? ' ・ 歌唱：' + esc(song.s) : "") + '</p>' +
-            '<a class="src" href="' + src.url + '" target="_blank" rel="noopener">出典：' + esc(src.label) + ' →</a></article>';
-        }).join("");
+        function renderIv(){
+          var q = document.getElementById("ivSearch").value.trim().toLowerCase();
+          var rows = sorted.filter(function(iv){
+            if (!q) return true;
+            var ep = EP_BY_NUM[iv.e];
+            var song = null;
+            SONGS.forEach(function(s){ if (s.e === iv.e && s.t === iv.t) song = s; });
+            var hay = (iv.t + " " + iv.who + " " + iv.note + " " + (ep ? ep[2] : "") + " " + (song ? song.o + " " + song.s : "") + " " + IV_SOURCES[iv.src].label).toLowerCase();
+            return hay.indexOf(q) !== -1;
+          });
+          count.textContent = q
+            ? "「" + document.getElementById("ivSearch").value.trim() + "」に一致する紐づけ " + rows.length + "件（全" + sorted.length + "件中）"
+            : sorted.length + "件の紐づけ（全" + SONGS.length + "曲中）を新しい放送回順に表示中";
+          if (!rows.length) { list.innerHTML = '<p class="empty">該当するインタビューが見つかりませんでした。検索語を変えてみてください。</p>'; return; }
+          list.innerHTML = rows.map(function(iv){
+            var song = null;
+            SONGS.forEach(function(s){ if (s.e === iv.e && s.t === iv.t) song = s; });
+            var ep = EP_BY_NUM[iv.e];
+            var src = IV_SOURCES[iv.src];
+            return '<article class="iv-card' + (song && song.c === "live" ? " live" : "") + '"><div class="top"><span class="epno">#' + iv.e + '</span><h3>' + esc(iv.t) + '</h3><span class="who">' + esc(iv.who) + '</span></div>' +
+              '<p>' + esc(iv.note) + '</p>' +
+              '<p style="margin:0 0 8px;font-size:.82rem">' + (ep ? esc(ep[2]) + ' ・ ' + fmtDate(ep[1]) : "") + (song ? ' ・ 歌唱：' + esc(song.s) : "") + '</p>' +
+              '<a class="src" href="' + src.url + '" target="_blank" rel="noopener">出典：' + esc(src.label) + ' →</a></article>';
+          }).join("");
+        }
+        renderIv();
+        document.getElementById("ivSearch").addEventListener("input", renderIv);
       })();
 
       // ===== Add-memo form =====
