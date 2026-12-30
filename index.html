@@ -239,6 +239,19 @@
       .iv-badge{display:inline-block;font-size:.68rem;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--spice);color:var(--spice-ink);vertical-align:2px;margin-left:8px;white-space:nowrap}
       .iv-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
       .iv-tools input[type="search"]{flex:1 1 240px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:1rem;font-family:inherit}
+      .iv-digest-head{font-family:"Shippori Mincho B1",serif;font-size:1.3rem;margin:30px 0 4px}
+      .iv-digest-sub{color:var(--ink2);font-size:.92rem;margin:0 0 16px;max-width:720px}
+      .iv-digests{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px}
+      @media (max-width:720px){.iv-digests{grid-template-columns:1fr}}
+      .iv-digest{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+      .iv-digest .k{font-family:"Oswald",sans-serif;font-size:.7rem;letter-spacing:.12em;color:var(--spice);font-weight:600}
+      .iv-digest h3{font-size:1.08rem;margin:4px 0 2px;line-height:1.45}
+      .iv-digest .who2{font-size:.8rem;font-weight:900;color:var(--ink2);margin:0 0 10px}
+      .iv-digest ul{margin:0 0 12px;padding:0 0 0 1.1em;font-size:.92rem;color:var(--ink2)}
+      .iv-digest ul li{margin-bottom:7px}
+      .iv-digest ul li:last-child{margin-bottom:0}
+      .iv-digest ul b{color:var(--ink)}
+      .iv-digest .src{font-size:.84rem;font-weight:900}
 
       footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink2);font-size:.85rem}
       footer .disc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
@@ -393,7 +406,7 @@
 
       <section id="interviews">
         <div class="sec-head"><span class="no">04</span><h2>曲とインタビュー</h2></div>
-        <p class="sec-sub">各曲について、出演者やMCが語ったインタビュー・収録レポートを紹介するコーナーです。出典は、音楽ライター・伊藤亜希氏による公式の収録レポート＆MCインタビュー（PR TIMES／ORICON等）。曲への直接の発言があるものに加え、その回のレポートの中でセッションの様子や選曲の経緯が紹介されている曲まで、幅広く取り上げています。同じインタビューは、放送回インデックス・セットリスト・歌唱アーカイブの各曲の下にも表示されます。</p>
+        <p class="sec-sub">出演者やMCが語ったインタビュー・収録レポートの内容をご紹介するコーナーです。出典は、音楽ライター・伊藤亜希氏による公式の収録レポート＆MCインタビュー（PR TIMES／ORICON等）で、全文ではなく、記事の中で語られた選曲の理由やセッションの裏側、歌唱への思いを要約してお届けします。まずは記事ごとの見どころから、そのあと曲ごとの語りへと読み進められます。同じ内容は、放送回インデックス・セットリスト・歌唱アーカイブの各曲の下にも表示されます。</p>
         <div class="iv-srcs">
           <a class="iv-src" href="https://www.oricon.co.jp/news/2392899/full/" target="_blank" rel="noopener"><span class="k">ORICON</span><b>収録後インタビュー（第17・18回）</b><span>「Die With A Smile」「修羅場」「Human Nature」などについてMC2人が語った回</span></a>
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001465.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第19弾（第31回SP 2026）</b><span>「WINDING ROAD」「点描の唄」「On My Own」などのMCインタビュー</span></a>
@@ -406,6 +419,88 @@
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001354.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第9弾（第19・20回）</b><span>「APT.」「ネーブルオレンジ」などの収録レポート＆MCインタビュー</span></a>
           <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001458.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第18弾（第30回）</b><span>辰巳ゆうと「天城越え」「恋をしたから」などの収録レポート＆MCインタビュー</span></a>
         </div>
+        <h3 class="iv-digest-head">インタビュー記事の見どころ</h3>
+        <p class="iv-digest-sub">代表的な記事について、そこで語られた内容の要点をご紹介します。気になる記事は出典リンクから全文もあわせてお楽しみください。</p>
+        <div class="iv-digests">
+          <article class="iv-digest">
+            <span class="k">ORICON ― 第17・18回 収録後インタビュー</span>
+            <h3>「歌えるようになるまで待っていた曲」と、聴き方が変わった転機</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ ほか</p>
+            <ul>
+              <li><b>「Die With A Smile」</b>について、黒沢さんは中西さんがこの曲を歌えるようになるまで待っていたと明かします。セッション中のアイコンタクトは、黒沢さんにとっては信頼の表れで、中西さんにとっては自分を鼓舞する瞬間でもあることが語られます。</li>
+              <li><b>「修羅場」</b>は中西さんが「バンドが聴きたくて」選んだ曲。本番ではリハーサルより何倍も良い歌唱になり、バンドの音に引っ張られるのではなく、音に乗って歌えていたと振り返られます。</li>
+              <li><b>「Human Nature」</b>は番組で初めて取り上げられたマイケル・ジャクソンの曲。中西さんは土岐麻子さんと黒沢さんの歌唱を聴く時間を「最高のご褒美タイムだった」と語ります。</li>
+              <li><b>「ひこうき雲」</b>のオリジナルアレンジをきっかけに、中西さんはバンドの音や作り手に注目して曲を聴くようになったと話し、表現者としての変化が伝わってきます。</li>
+            </ul>
+            <a class="src" href="https://www.oricon.co.jp/news/2392899/full/" target="_blank" rel="noopener">出典：ORICON 収録後インタビュー（第17・18回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第19弾・第31回 SP 2026</span>
+            <h3>再演曲で見えた成長と、二声で作るハーモニーの工夫</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ</p>
+            <ul>
+              <li><b>「WINDING ROAD」</b>では、本来は三声の曲を二声で歌う工夫が詳しく語られます。拍が狭まる仕掛けや、二声でも三声に聴こえるような音の選び方、オクターブを変えて「すぐ分かるハーモニー」を狙った狙いが紹介されます。</li>
+              <li><b>「点描の唄」</b>で中西さんは、最後のフレーズを「願いであり、叫びであり、祈り」として歌ったと語ります。第8回ではピアノだけで1コーラスだった曲が、今回はバンドアレンジでフル歌唱へと広がりました。</li>
+              <li><b>「壊れかけのRadio」</b>は中西さんから黒沢さんへのリクエスト。中西さんは「繊細で感情的で、本当に景色が見えた」と感想を語り、黒沢さんは情景を浮かばせてから生の感情へ持っていく歌い方を考えたと明かします。</li>
+              <li><b>「On My Own」</b>は黒沢さんが「いちファンとして」今の中西さんに歌ってほしいと選んだ再演曲。中西さんはエポニーヌの気持ちを細かく詰め、自分がエポニーヌになった気持ちで歌ったと語ります。</li>
+              <li><b>「世界はそれを愛と呼ぶんだぜ」</b>は、観客と一緒に歌う「会場セッション」のために中西さんが提案した選曲。候補が合わない中で挙がり、全員が納得した経緯が紹介されます。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001465.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第19弾・MCインタビュー（第31回） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第21弾・THE LIVE 2026 夜公演</span>
+            <h3>ターニングポイントの曲と、原点を歌い直す意味</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・K・家入レオ</p>
+            <ul>
+              <li><b>「Die With A Smile」</b>は中西さんにとってターニングポイントになった曲として語られます。収録時は大変だったからこそ自分が変われたという振り返りに、黒沢さんはこの曲以降に声量が増えたと応じ、Kさんも成長に驚いたと賞賛します。</li>
+              <li><b>「丸の内サディスティック」</b>は第1回で歌った原点の曲を自ら選び直した再演です。「前に歌った曲を歌うのはハードルが高いが、自分が変わったことを自分で理解するために選んだ」という中西さんの言葉が紹介されます。</li>
+              <li><b>「鱗（うろこ）」</b>では、家入レオさんと中西さんの声の共鳴が話題に。家入さんは「2人で魚になって会場をすり抜け、歌声が胸に届いていく感覚だった」と語り、黒沢さんは中西さんの「まだ足りない」と思っていた部分がすべてOKになっていたと評します。</li>
+              <li><b>「I'll Be There」</b>はその場で一から作り上げるセッション。黒沢さんの指示が飛ぶ久々の緊張感を、中西さんもKさんも印象深く振り返ります。</li>
+              <li><b>「世界はそれを愛と呼ぶんだぜ」</b>では、客席の歓声と歌声による一体感が語られ、「ここで声が終わってもいい気持ちでぶつかった」という2人の言葉が伝えられます。</li>
+            </ul>
+            <a class="src" href="https://www.sankei.com/pressrelease/prtimes/O23PR2BFK5NLHPUEMWBCRD62MQ/" target="_blank" rel="noopener">出典：レポート第21弾・終演後インタビュー（THE LIVE 2026 夜） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― レポート第20弾・THE LIVE 2026 昼公演</span>
+            <h3>歌で会話する感覚と、全員セッションの作り方</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ・松崎しげる・真山りか・安本彩花</p>
+            <ul>
+              <li><b>「獣ゆく細道」</b>では、間奏から原曲のテンポに戻すアレンジや、黒沢さんが中西さんへ歌い方をリクエストした経緯が語られます。中西さんは、椎名林檎さんの「つかみどころのなさ」のエッセンスを取り入れたいと考えたと明かします。</li>
+              <li><b>「SCHOOL DAYS」</b>はピアノソロからバトンをもらうような歌い出しが話題に。中西さんは「3人で歌で会話している感じ。これが音楽の良さだと思った」と語ります。</li>
+              <li><b>「怪獣の花唄」</b>の選曲者は中西さん。ゲスト3人の声を聴いて「なんてパワー、怪獣みたいだ」と思ったことが理由だと紹介され、歌い出しやパートをその場で組み立てていく様子も伝えられます。</li>
+              <li><b>「見上げてごらん夜の星を」</b>では、松崎しげるさんが「ピアノの音に歌い手も自然と引き寄せられていく」と語り、2人の声の対比こそセッションの醍醐味だと黒沢さんがうなずく場面が紹介されます。</li>
+              <li><b>「帰ろう」</b>は黒沢さんのアカペラ始まりが話題に。中西さんは以前の収録で聴いた時よりも景色が見えたと評し、言葉を大切に届けたい気持ちの強さに触れます。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001480.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第20弾・終演後インタビュー（THE LIVE 2026 昼） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">PR TIMES ― THE LIVE 2025 第1部・第2部レポート</span>
+            <h3>初ライブで見えた、2年間の変化</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ ほか</p>
+            <ul>
+              <li><b>「獣ゆく細道」</b>は初ライブのオープニング曲。終演後の語りでは、中西さんが緊張しつつも「歌の力に背中を押してもらった」と振り返り、黒沢さんはこの曲のタイトルが番組そのものを表していると話します。</li>
+              <li><b>「ラブ・ストーリーは突然に」</b>の全員セッションでは、特定の歌詞のフレーズを中西さんに歌ってほしいと考えて歌割りを決めることがあるか、といった作り手の視点も掘り下げられます。</li>
+              <li><b>「ロマン」</b>の再演について黒沢さんは、初回放送と比べて「少しだけ中西のハモリが増えている」とコメント。初回を知る方には再会として、初めての方には進化形として届く1曲だと伝えられます。</li>
+              <li><b>「思い出が止まらなくなる」</b>の中西さんのソロでは、初期は教えてもらった通りに頑張る歌い方だった姿から、2年を経て自分のオリジナリティーを探求する表現者になった変化が評されます。</li>
+              <li><b>「Georgia On My Mind」</b>では、平原綾香さんのサックスが新たな風を吹かせ、黒沢さんのボーカルがその風に乗っていく演奏だったと描写されます。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001393.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート（THE LIVE 2025 第2部） →</a>
+          </article>
+          <article class="iv-digest">
+            <span class="k">収録レポート ― 第11・12回／第19・20回 ほか</span>
+            <h3>ソロ歌唱に表れる、その時々の中西アルノ</h3>
+            <p class="who2">語り手：黒沢薫・中西アルノ</p>
+            <ul>
+              <li><b>「Silly」（第12回）</b>のMCインタビューでは、中西さんが「考えるよりも走り出しちゃった方が早い」と心境を語り、黒沢さんが「どうにでもなる、それがセッションだから」と応じるやり取りが紹介されます。</li>
+              <li><b>「ネーブルオレンジ」（第20回）</b>では、中西さんが「乃木坂46の曲は緊張。背負うものが多くて」と語ったことが見出しにもなり、自分のグループの曲と向き合う難しさが伝わってきます。</li>
+              <li><b>「APT.」（第20回）</b>について黒沢さんは「本当にやってよかった」と振り返り、MC2人が歌い手として向き合う特別編の手応えを語ります。</li>
+              <li><b>「カブトムシ」「おかえり」など（第11・12回）</b>のレポートでは、リトグリやTani Yuukiとのセッションの様子とあわせて、その回ごとのゲストとの化学反応が写真とともに伝えられます。</li>
+            </ul>
+            <a class="src" href="https://prtimes.jp/main/html/rd/p/000001309.000003065.html" target="_blank" rel="noopener">出典：PR TIMES レポート第5弾・MCインタビュー（第11・12回） →</a>
+          </article>
+        </div>
+        <h3 class="iv-digest-head">曲ごとの語り</h3>
+        <p class="iv-digest-sub">曲名やキーワードで絞り込むと、その曲について語られた内容が表示されます。</p>
         <div class="iv-tools">
           <input type="search" id="ivSearch" placeholder="曲名・語り手・キーワードでインタビューを検索（例：鱗、中西アルノ、ハーモニー）" aria-label="インタビューを検索" />
         </div>
@@ -479,7 +574,7 @@
       <div class="wrap">
         <div class="disc">
           <p><b>このサイトについて：</b>本サイトはファンが個人で運営する<b>非公式</b>ポータルです。TBSテレビ・TBSチャンネル、ゴスペラーズおよび乃木坂46の公式サイトではありません。番組名・楽曲名・出演者名などの権利は各権利者に帰属します。</p>
-          <p>掲載データは公式サイト、公式発表、報道記事（ENCOUNT、ORICON、PR TIMESほか）およびWikipediaの放送記録をもとに、2026年12月31日時点で確認できた範囲を収録しています。「曲とインタビュー」の要約は出典記事の内容をもとに作成したもので、その回のレポートでセッションが紹介されている曲も含みます。全文は各出典リンク先でご確認ください。「歌唱メモ」はファンによる解析メモです。放送日時等は変更になる場合があるため、最新情報は公式サイトでご確認ください。</p>
+          <p>掲載データは公式サイト、公式発表、報道記事（ENCOUNT、ORICON、PR TIMESほか）およびWikipediaの放送記録をもとに、2026年12月31日時点で確認できた範囲を収録しています。「曲とインタビュー」では、出典記事の内容を要約してご紹介しています。その回のレポートでセッションが紹介されている曲も含みますので、全文は各出典リンク先でご確認ください。「歌唱メモ」はファンによる解析メモです。放送日時等は変更になる場合があるため、最新情報は公式サイトでご確認ください。</p>
         </div>
         <p>Spicy Sessions 非公式ポータル ― 番組＋ライブ＋歌唱アーカイブ</p>
       </div>
