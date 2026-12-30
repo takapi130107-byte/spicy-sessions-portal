@@ -133,6 +133,12 @@
       .ep .songs .o{color:var(--ink2);font-size:.84rem}
       .ep .songs .s{margin-left:auto;color:var(--ink2);font-size:.84rem;text-align:right}
       .ep .note{color:var(--ink2);font-size:.9rem;padding:4px 0 10px}
+      .ep-photos{display:grid;grid-template-columns:1fr;gap:14px;margin:8px 0 16px}
+      .ep-photos.duo{grid-template-columns:1fr 1fr}
+      @media (max-width:560px){.ep-photos.duo{grid-template-columns:1fr}}
+      .ep-photos figure{margin:0}
+      .ep-photos img{width:100%;height:auto;border-radius:12px;display:block}
+      .ep-photos figcaption{font-size:.8rem;color:var(--ink2);margin-top:6px;line-height:1.55}
       .tag{display:inline-block;font-size:.7rem;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--amber-bg);color:var(--amber);vertical-align:2px;margin-left:8px;white-space:nowrap}
       .tag.live{background:var(--spice);color:var(--spice-ink)}
       .empty{color:var(--ink2);padding:22px 6px}
@@ -381,7 +387,7 @@
 
       <section id="episodes">
         <div class="sec-head"><span class="no">02</span><h2>放送回インデックス</h2></div>
-        <p class="sec-sub">第1回（2023年12月）から第33回（2026年12月）まで、全放送回とゲストの一覧です。各回を開くと、その回で披露された全曲が見られます。第23回はTHE LIVE完全版のため楽曲は第21・22回に収録しています。放送回は1ページ10回分ずつに分けて表示しています。ページの切り替えは一覧の下のページ送りからどうぞ。</p>
+        <p class="sec-sub">第1回（2023年12月）から第33回（2026年12月）まで、全放送回とゲストの一覧です。各回を開くと、ゲストとMC2人が写った公式写真と、その回で披露された全曲が見られます。第23回はTHE LIVE完全版のため楽曲は第21・22回に収録しています。放送回は1ページ10回分ずつに分けて表示しています。ページの切り替えは一覧の下のページ送りからどうぞ。</p>
         <div class="ep-tools">
           <input type="search" id="epSearch" placeholder="ゲスト名・曲名で絞り込む（例：家入レオ、鱗、Die With A Smile）" aria-label="放送回をゲスト名・曲名で検索" />
         </div>
@@ -791,6 +797,44 @@
       ];
       var EP_NOTES = {
         23: "第21・22回で放送されたTHE LIVE（2025）の完全版。舞台裏映像、当日のインタビュー、未公開シーン、MCとバンドメンバーがカレーを食べながら1日を振り返るエンディングトークを追加したロングバージョン。楽曲は第21・22回をご覧ください。"
+      };
+
+      // ===== Data: episode photos =====
+      // [ファイル名, キャプション, 写真出典]
+      var EP_PHOTOS = {
+        1: [["ep01.jpg", "（左から）中西アルノ、黒沢薫、初回ゲストの平原綾香", "音楽ナタリー"]],
+        2: [["ep02.jpg", "ゲストのクリス・ハート（中央）と黒沢薫、中西アルノ", "TV LIFE web"]],
+        3: [["ep03.jpg", "ゲストの浪岡真太郎＆大島真帆（Penthouse）のステージ", "TBSチャンネル"]],
+        4: [["ep04.jpg", "ゲストのMay J.（右）と黒沢薫、中西アルノ", "公式収録レポート第2弾"]],
+        5: [["ep05.jpg", "川崎鷹也（左）と黒沢薫のセッション「轍-わだち-」", "公式収録レポート第2弾"]],
+        6: [["ep06.jpg", "ゲストのMs.OOJA（右）を迎えたセッションの打ち合わせ", "公式収録レポート第3弾"]],
+        7: [["ep07.jpg", "ゲストの根本要（中央）と黒沢薫、中西アルノのセッション", "公式収録レポート第3弾"]],
+        8: [["ep08.jpg", "番組MCの黒沢薫（右）と中西アルノ（左）", "公式収録レポート第4弾"]],
+        9: [["ep09a.jpg", "SIRUP×中西アルノ「In My Room」", "公式収録レポート第4弾"], ["ep09b.jpg", "SIRUP×黒沢薫「永遠に」", "公式収録レポート第4弾"]],
+        10: [["ep10a.jpg", "夏川りみ×中西アルノ「時の流れに身をまかせ」", "公式収録レポート第4弾"], ["ep10b.jpg", "夏川りみ×黒沢薫「You've Got A Friend」", "公式収録レポート第4弾"]],
+        11: [["ep11a.jpg", "かれん＆miyou×黒沢薫「ECHO」", "公式収録レポート第5弾"], ["ep11b.jpg", "かれん×中西アルノ「ふれあうだけで ～Always with you～」", "公式収録レポート第5弾"]],
+        12: [["ep12.jpg", "Tani Yuuki×黒沢薫×中西アルノ「愛にできることはまだあるかい」", "公式収録レポート第5弾"]],
+        13: [["ep13.jpg", "佐藤竹善×黒沢薫×中西アルノ「Hotel California」", "公式収録レポート第6弾"]],
+        14: [["ep14.jpg", "家入レオ×黒沢薫×中西アルノ「飾りじゃないのよ涙は」", "公式収録レポート第6弾"]],
+        15: [["ep15a.jpg", "私立恵比寿中学「明日」（コーラスで参加する黒沢薫）", "公式収録レポート第7弾"], ["ep15c.jpg", "安本彩花×中西アルノ「そばかす」", "公式収録レポート第7弾"]],
+        16: [["ep16a.jpg", "一青窈×中西アルノ「あなた」", "公式収録レポート第7弾"], ["ep16b.jpg", "一青窈×黒沢薫「If I Ain't Got You」", "公式収録レポート第7弾"]],
+        17: [["ep17.jpg", "K×黒沢薫×中西アルノ「Die With A Smile」", "公式収録レポート第8弾"]],
+        18: [["ep18a.jpg", "土岐麻子×中西アルノ「土曜日のタマネギ」", "公式収録レポート第8弾"], ["ep18b.jpg", "土岐麻子×黒沢薫「Human Nature」", "公式収録レポート第8弾"]],
+        19: [["ep19a.jpg", "セントチヒロ・チッチ×黒沢薫「青空」", "公式収録レポート第9弾"], ["ep19b.jpg", "セントチヒロ・チッチ×中西アルノ「スパーク」", "公式収録レポート第9弾"]],
+        20: [["ep20.jpg", "番組MCの黒沢薫（左）と中西アルノ（右）", "公式収録レポート第9弾"]],
+        21: [["ep21.jpg", "根本要×黒沢薫×中西アルノ「ハナミズキ」", "公式収録レポート第10弾"]],
+        22: [["ep22.jpg", "（左から）黒沢薫、miyou、平原綾香、かれん、中西アルノ", "公式収録レポート第11弾"]],
+        23: [["ep22.jpg", "THE LIVE 2025の出演者。（左から）黒沢薫、miyou、平原綾香、かれん、中西アルノ", "公式収録レポート第11弾"]],
+        24: [["ep24.jpg", "武田と哲也×黒沢薫×中西アルノ「LA・LA・LA LOVE SONG」", "公式収録レポート第12弾"]],
+        25: [["ep25a.jpg", "吉柳咲良×中西アルノ「さよならの向う側」", "公式収録レポート第13弾"], ["ep25b.jpg", "吉柳咲良×黒沢薫「とびら開けて」", "公式収録レポート第13弾"]],
+        26: [["ep26.jpg", "（左から）黒沢薫、鈴木愛理、中西アルノ", "公式収録レポート第14弾"]],
+        27: [["ep27.jpg", "（左から）黒沢薫、majiko、中西アルノ", "公式収録レポート第15弾"]],
+        28: [["ep28.jpg", "（左から）黒沢薫、松崎しげる、中西アルノ", "収録レポート第16弾（UNIVERSAL PRESS）"]],
+        29: [["ep29.jpg", "（左から）黒沢薫、KAZ、中西アルノ", "公式収録レポート第17弾"]],
+        30: [["ep30.jpg", "黒沢薫、辰巳ゆうと、中西アルノ", "公式収録レポート第18弾"]],
+        31: [["ep31.jpg", "番組MCの黒沢薫（左）と中西アルノ（右）", "公式収録レポート第19弾"]],
+        32: [["ep32.jpg", "出演者全員によるセッション「怪獣の花唄」", "公式収録レポート第20弾"]],
+        33: [["ep33.jpg", "K（中央）と中西アルノの「Die With A Smile」", "公式収録レポート第21弾"]]
       };
 
       // ===== Data: songs =====
@@ -1227,6 +1271,12 @@
           var tag = ep[3] ? '<span class="tag' + (ep[3] === "ライブ" ? " live" : "") + '">' + esc(ep[3]) + '</span>' : "";
           var songs = songsOf(ep[0]);
           var body = "";
+          var photos = EP_PHOTOS[ep[0]];
+          if (photos) {
+            body += '<div class="ep-photos' + (photos.length > 1 ? ' duo' : '') + '">' + photos.map(function(p){
+              return '<figure><img src="assets/ep/' + p[0] + '" alt="' + esc(p[1]) + '" loading="lazy" /><figcaption>' + esc(p[1]) + '（写真：' + esc(p[2]) + '）</figcaption></figure>';
+            }).join("") + '</div>';
+          }
           if (EP_NOTES[ep[0]]) body += '<p class="note">' + esc(EP_NOTES[ep[0]]) + '</p>';
           if (songs.length) {
             body += '<ul>' + songs.map(function(s){
