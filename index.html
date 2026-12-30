@@ -152,7 +152,7 @@
       .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
       .setlist{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 22px;margin-top:14px}
       .setlist ol{list-style:none;counter-reset:sl;margin:0;padding:0}
-      .setlist li{counter-increment:sl;display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+      .setlist li{counter-increment:sl;display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
       .setlist li:first-child{border-top:none}
       .setlist li::before{content:counter(sl,decimal-leading-zero);font-family:"Oswald",sans-serif;color:var(--spice);font-size:.92rem;flex:0 0 2.4ch}
       .setlist .t{font-weight:700}
@@ -178,7 +178,7 @@
       .chips button{font-family:inherit;font-weight:700;font-size:.86rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;display:inline-flex;align-items:center}
       .chips button[aria-pressed="true"]{background:var(--spice);border-color:var(--spice);color:var(--spice-ink)}
       .arch-count{color:var(--ink2);font-size:.88rem;font-weight:700;margin:14px 0 4px}
-      .song{display:flex;gap:14px;align-items:baseline;padding:13px 6px;border-top:1px solid var(--line)}
+      .song{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;padding:13px 6px;border-top:1px solid var(--line)}
       .song .epno{flex:0 0 auto;font-family:"Oswald",sans-serif;font-size:.8rem;color:var(--bg);background:var(--ink2);border-radius:6px;padding:2px 7px;min-width:3.4ch;text-align:center}
       .song.live .epno{background:var(--spice)}
       .song .mid{flex:1;min-width:0}
@@ -212,6 +212,31 @@
       .link-card b{display:block;font-size:1.02rem;margin:3px 0 2px}
       .link-card span{font-size:.84rem;color:var(--ink2)}
 
+      /* interviews */
+      .iv-note{flex:1 1 100%;min-width:0;max-width:100%;background:var(--amber-bg);border-radius:10px;padding:9px 12px;font-size:.85rem;line-height:1.65;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+      .iv-note .iv-k{font-family:"Oswald",sans-serif;font-size:.68rem;letter-spacing:.12em;color:var(--amber);font-weight:600;display:block}
+      .iv-note a{font-weight:900}
+      .song .iv-note{margin-top:8px}
+      .setlist .iv-note{margin:2px 0 10px 0}
+      .iv-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:720px){.iv-grid{grid-template-columns:1fr}}
+      .iv-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+      .iv-card .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+      .iv-card .epno{font-family:"Oswald",sans-serif;font-size:.78rem;color:var(--bg);background:var(--ink2);border-radius:6px;padding:2px 7px}
+      .iv-card.live .epno{background:var(--spice)}
+      .iv-card h3{font-size:1.05rem;margin:0}
+      .iv-card .who{font-size:.8rem;font-weight:900;color:var(--spice)}
+      .iv-card p{margin:8px 0 10px;font-size:.92rem;color:var(--ink2)}
+      .iv-card .src{font-size:.84rem;font-weight:900}
+      .iv-srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
+      @media (max-width:820px){.iv-srcs{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:520px){.iv-srcs{grid-template-columns:1fr}}
+      .iv-src{display:block;background:var(--surface2);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+      .iv-src:hover{outline:2px solid var(--spice)}
+      .iv-src .k{font-family:"Oswald",sans-serif;font-size:.7rem;letter-spacing:.12em;color:var(--spice);font-weight:600}
+      .iv-src b{display:block;font-size:.92rem;margin:2px 0}
+      .iv-src span{font-size:.8rem;color:var(--ink2)}
+
       footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--ink2);font-size:.85rem}
       footer .disc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:18px}
       footer p{margin:0 0 8px}
@@ -226,6 +251,7 @@
           <a href="#about">番組について</a>
           <a href="#episodes">放送回</a>
           <a href="#live">THE LIVE 2026</a>
+          <a href="#interviews">曲とインタビュー</a>
           <a href="#archive">歌唱アーカイブ</a>
           <a href="#links">公式リンク</a>
         </nav>
@@ -243,6 +269,7 @@
           <div class="stat"><b>2023.12.16</b><span>放送スタート</span></div>
           <div class="stat"><b>33<span style="font-size:.85rem"> 回</span></b><span>放送回数（2026年12月時点）</span></div>
           <div class="stat"><b id="statSongs">―</b><span>アーカイブ収録曲</span></div>
+          <div class="stat"><b id="statIv">―</b><span>インタビュー紐づけ曲</span></div>
           <div class="stat"><b>月1回</b><span>TBSチャンネル1・60分</span></div>
         </div>
       </div>
@@ -361,9 +388,24 @@
         <p class="prev-live"><b>第1弾（2025年）：</b>初のライブイベント「Spicy Sessions -THE LIVE-」は2025年10月24日に神奈川・KT Zepp Yokohamaで開催。ゲストは根本要（スターダスト☆レビュー）、Penthouse、Little Glee Monster、平原綾香。黒沢薫と中西アルノ名義の「獣ゆく細道」ライブ初披露で開幕し、中西選曲の「This Is Me」で全員セッション、アンコールは「APT.」でした（第21・22回として放送）。</p>
       </section>
 
+      <section id="interviews">
+        <div class="sec-head"><span class="no">04</span><h2>曲とインタビュー</h2></div>
+        <p class="sec-sub">その曲について、出演者やMCが過去のインタビュー・収録レポートで実際に語っていたものを、曲ごとに紐づけました。出典は伊藤亜希氏による公式レポート＆MCインタビュー（PR TIMES／ORICON等）です。発言が確認できた曲だけを載せているので、紐づけのない曲は「まだインタビューで語られていない曲」として空欄のままにしています。同じ紐づけは放送回インデックス・セットリスト・歌唱アーカイブの各曲の下にも表示されます。</p>
+        <div class="iv-srcs">
+          <a class="iv-src" href="https://www.oricon.co.jp/news/2392899/full/" target="_blank" rel="noopener"><span class="k">ORICON</span><b>収録後インタビュー（第17・18回）</b><span>「Die With A Smile」「修羅場」「Human Nature」などについてMC2人が語った回</span></a>
+          <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001465.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第19弾（第31回SP 2026）</b><span>「WINDING ROAD」「点描の唄」「On My Own」などのMCインタビュー</span></a>
+          <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001480.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第20弾（THE LIVE 2026 昼）</b><span>「獣ゆく細道」「帰ろう」などの終演後インタビュー</span></a>
+          <a class="iv-src" href="https://www.sankei.com/pressrelease/prtimes/O23PR2BFK5NLHPUEMWBCRD62MQ/" target="_blank" rel="noopener"><span class="k">PR TIMES / 産経</span><b>レポート第21弾（THE LIVE 2026 夜）</b><span>「鱗（うろこ）」「丸の内サディスティック」「世界はそれを愛と呼ぶんだぜ」などの終演後インタビュー</span></a>
+          <a class="iv-src" href="https://prtimes.jp/main/html/rd/p/000001393.000003065.html" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>THE LIVE 2025 第2部レポート</b><span>「思い出が止まらなくなる」「ロマン」など初ライブ後半の記録</span></a>
+          <a class="iv-src" href="https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT001385A000003065" target="_blank" rel="noopener"><span class="k">PR TIMES</span><b>レポート第10弾（THE LIVE 2025 第1部）</b><span>「獣ゆく細道」「ラブ・ストーリーは突然に」のMCインタビュー</span></a>
+        </div>
+        <p class="arch-count" id="ivCount"></p>
+        <div class="iv-grid" id="ivList"></div>
+      </section>
+
       <section id="archive">
-        <div class="sec-head"><span class="no">04</span><h2>歌唱アーカイブ</h2></div>
-        <p class="sec-sub">番組とライブで披露された楽曲の全記録です。曲名・原曲アーティスト・ゲスト名で検索でき、歌唱形態でも絞り込めます。新しい放送があったら、下の「追加メモ」を作って送ってもらえれば、次回更新でここに足していきます。</p>
+        <div class="sec-head"><span class="no">05</span><h2>歌唱アーカイブ</h2></div>
+        <p class="sec-sub">番組とライブで披露された楽曲の全記録です。曲名・原曲アーティスト・ゲスト名で検索でき、歌唱形態でも絞り込めます。インタビューと紐づいた曲には、下に「インタビュー」メモと出典リンクが付きます。新しい放送があったら、下の「追加メモ」を作って送ってもらえれば、次回更新でここに足していきます。</p>
         <div class="arch-tools">
           <input type="search" id="archSearch" placeholder="曲名・原曲アーティスト・ゲストで検索（例：鱗、椎名林檎、aiko）" aria-label="歌唱アーカイブを検索" />
           <div class="chips" id="archChips" role="group" aria-label="歌唱形態で絞り込み">
@@ -406,7 +448,7 @@
       </section>
 
       <section id="links">
-        <div class="sec-head"><span class="no">05</span><h2>公式リンク集</h2></div>
+        <div class="sec-head"><span class="no">06</span><h2>公式リンク集</h2></div>
         <p class="sec-sub">放送の視聴や最新情報は公式へ。ここは非公式のファンポータルなので、放送日時などの最終確認は公式サイトでお願いします。</p>
         <div class="links">
           <a class="link-card" href="https://www.tbs.co.jp/tbs-ch/series/yRNA2/" target="_blank" rel="noopener"><span class="k">OFFICIAL SITE</span><b>番組公式サイト（TBSチャンネル）</b><span>放送予定・各回の見どころ・視聴方法</span></a>
@@ -426,7 +468,7 @@
       <div class="wrap">
         <div class="disc">
           <p><b>このサイトについて：</b>本サイトはファンが個人で運営する<b>非公式</b>ポータルです。TBSテレビ・TBSチャンネル、ゴスペラーズおよび乃木坂46の公式サイトではありません。番組名・楽曲名・出演者名などの権利は各権利者に帰属します。</p>
-          <p>掲載データは公式サイト、公式発表、報道記事（ENCOUNT、ORICON、PR TIMESほか）およびWikipediaの放送記録をもとに、2026年12月30日時点で確認できた範囲を収録しています。「歌唱メモ」はファンによる解析メモです。放送日時等は変更になる場合があるため、最新情報は公式サイトでご確認ください。</p>
+          <p>掲載データは公式サイト、公式発表、報道記事（ENCOUNT、ORICON、PR TIMESほか）およびWikipediaの放送記録をもとに、2026年12月31日時点で確認できた範囲を収録しています。「曲とインタビュー」の要約は、出典記事で実際に語られた内容を編集部が言い換えたもので、全文は各出典リンク先でご確認ください。「歌唱メモ」はファンによる解析メモです。放送日時等は変更になる場合があるため、最新情報は公式サイトでご確認ください。</p>
         </div>
         <p>Spicy Sessions 非公式ポータル ― 番組＋ライブ＋歌唱アーカイブ</p>
       </div>
@@ -656,6 +698,70 @@
         {e:33,t:"世界はそれを愛と呼ぶんだぜ",o:"サンボマスター",s:"黒沢薫×中西アルノ",c:"live"}
       ];
       var CAT_LABEL = {"guest":"ゲスト楽曲","session":"セッション","solo-a":"中西ソロ","solo-k":"黒沢ソロ","mc":"MCデュエット","live":"ライブ"};
+
+      // ===== Data: interviews linked per song =====
+      // 実在するインタビュー／公式レポートで、その曲について発言が確認できたものだけを収録。要約は編集部による言い換え。
+      var IV_SOURCES = {
+        oricon25: {label:"ORICON 収録後インタビュー（第17・18回）", url:"https://www.oricon.co.jp/news/2392899/full/"},
+        pr31: {label:"PR TIMES レポート第19弾・MCインタビュー（第31回）", url:"https://prtimes.jp/main/html/rd/p/000001465.000003065.html"},
+        day26: {label:"PR TIMES レポート第20弾・終演後インタビュー（THE LIVE 2026 昼）", url:"https://prtimes.jp/main/html/rd/p/000001480.000003065.html"},
+        night21: {label:"レポート第21弾・終演後インタビュー（THE LIVE 2026 夜）", url:"https://www.sankei.com/pressrelease/prtimes/O23PR2BFK5NLHPUEMWBCRD62MQ/"},
+        live25b: {label:"PR TIMES レポート（THE LIVE 2025 第2部）", url:"https://prtimes.jp/main/html/rd/p/000001393.000003065.html"},
+        live25a: {label:"レポート第10弾・MCインタビュー（THE LIVE 2025 第1部）", url:"https://news.jorudan.co.jp/docs/news/detail.cgi?newsid=PT001385A000003065"}
+      };
+      // {e:回, t:曲名（SONGSと完全一致）, src:出典キー, who:語り手, note:発言の要約}
+      var INTERVIEWS = [
+        {e:1,t:"丸ノ内サディスティック",src:"night21",who:"中西アルノ・黒沢薫",note:"THE LIVE 2026夜公演で同曲を再演した際の回想。初回はバンドの演奏に押し出されるように歌っていたが、今はバンドの前でどっしり立てている実感がある、と中西。黒沢は再演のたびに中西の引き出しが増える発見があると語った。"},
+        {e:3,t:"壊れかけのRadio",src:"pr31",who:"中西アルノ",note:"第31回で中西が黒沢へリクエストし、ソロで歌い直された。3人で歌った第3回版とはまったく違い、繊細で感情が露わになり「景色が見えた」と中西がインタビューで絶賛した。"},
+        {e:3,t:"On My Own",src:"pr31",who:"黒沢薫",note:"第31回で黒沢が中西へ再演をリクエストした際の回想。第3回当時はミュージカル曲・英語・変拍子気味のテンポという三重の挑戦だったが、心意気だけではない歌唱が出ていたと振り返っている。"},
+        {e:8,t:"点描の唄",src:"pr31",who:"伊藤亜希レポート",note:"第31回のレポートで、第8回にピアノ伴奏だけで1コーラス歌った同曲を、今回はバンドアレンジでフル歌唱したと位置づけられている。"},
+        {e:14,t:"歌うたいのバラッド",src:"night21",who:"家入レオ",note:"THE LIVE 2026夜公演のリバイバルセッションで再演。家入は同曲を、頭で考えがちな自分に「ハートで歌っていい」と教えてくれる曲だとステージで語った（レポート）。黒沢はあえて表現を抑えることで終盤の重なりにカタルシスを生んだと解説。"},
+        {e:14,t:"鱗（うろこ）",src:"night21",who:"家入レオ・中西アルノ",note:"第14回で中西が家入にリクエストした曲。THE LIVE 2026でデュエット再演され、家入は「2人で魚になって会場をすり抜け、歌声が胸に届いていく感覚だった」とコメント。中西はユニゾンとハーモニーの対話感を語った。"},
+        {e:15,t:"輝きだして走ってく",src:"day26",who:"伊藤亜希レポート",note:"THE LIVE 2026昼公演のリバイバルセッションで真山りか×黒沢が再演。レポートでは、真山が番組出演時に影響を受けた楽曲として選んだ1曲だったことが紹介されている。"},
+        {e:15,t:"SCHOOL DAYS",src:"day26",who:"中西アルノ・安本彩花",note:"THE LIVE 2026昼公演で再演。中西は前回と異なるピアノソロからの歌い出しを「バトンをもらうようで、3人で歌で会話している感じだった」とコメント。安本は前回より通じ合えた感覚があったと語った。"},
+        {e:17,t:"Isn't She Lovely?",src:"oricon25",who:"収録レポート",note:"K×黒沢のセッションとして収録レポートで紹介。第1回のスティーヴィー・ワンダー曲や初回ソロ曲と並ぶ選曲ながら、もはやジャンルを越えた「Spicy Sessionsというジャンル」を感じさせたと評されている。"},
+        {e:17,t:"Die With A Smile",src:"oricon25",who:"黒沢薫・中西アルノ",note:"黒沢は「中西が歌えるようになるまで待っていた曲」と明かし、中西はハードルを上げられたと笑って返した。収録後インタビューでは、セッション中のアイコンタクトについて黒沢が中西への信頼を、中西が自分を鼓舞する瞬間でもあることを語っている。"},
+        {e:17,t:"Friends before Lovers",src:"oricon25",who:"K・黒沢薫",note:"K×黒沢のセッション。歌い終えた2人はがっしり握手を交わし、Kが「涙が出そう」と語った場面が収録レポートで紹介されている。"},
+        {e:17,t:"修羅場",src:"oricon25",who:"中西アルノ・黒沢薫",note:"中西は「バンドが聴きたくて選んだ曲」とバンドメンバーに伝え、本番ではリハーサルより何倍も良い歌唱になったとインタビューで振り返った。黒沢も、バンドに引っ張られるのではなく音に乗って歌っていたと評価している。"},
+        {e:18,t:"KAPPA",src:"oricon25",who:"収録レポート",note:"土岐麻子の「テレビではあまり歌われないマニアックな楽曲」としてレポートで紹介され、土岐の音楽的ルーツに迫るトークとともに届けられた。"},
+        {e:18,t:"土曜日のタマネギ",src:"oricon25",who:"収録レポート",note:"中西とのセッション曲として収録レポートで紹介された斉藤由貴のカバー。"},
+        {e:18,t:"Human Nature",src:"oricon25",who:"黒沢薫・中西アルノ",note:"番組初のマイケル・ジャクソン曲。黒沢は候補には何度か挙がっていたが結果として初になったとインタビューで説明。中西は土岐×黒沢の歌唱を聴く時間を「最高のご褒美タイムだった」と振り返った。"},
+        {e:18,t:"ひこうき雲",src:"oricon25",who:"中西アルノ・黒沢薫",note:"黒沢の発案で番組オリジナルアレンジが施された中西ソロ。インタビューでは、この曲をきっかけに中西が「曲の聴き方が変わり、バンドの音や作家で掘るようになった」と語り、黒沢はアーティストらしい発言だと応じた。"},
+        {e:21,t:"獣ゆく細道",src:"live25a",who:"黒沢薫・中西アルノ",note:"初ライブのオープニング曲。終演後インタビューで中西は緊張しつつも「歌の力に背中を押してもらった」と語り、黒沢は同曲のタイトルが番組そのものを表していると話した。"},
+        {e:21,t:"ラブ・ストーリーは突然に",src:"live25a",who:"黒沢薫・中西アルノ",note:"第1部のラストに全員でセッション。インタビューでは、黒沢が特定の歌詞フレーズを中西に歌ってほしいと考えて歌割りを決めることがあるかが掘り下げられている。"},
+        {e:22,t:"思い出が止まらなくなる",src:"live25b",who:"伊藤亜希レポート",note:"THE LIVE 2025での中西ソロ。レポートでは、初回から半年頃は教えてもらった通りに頑張る歌い方だった中西が、2年を経て自分のオリジナリティーを探求する表現者になったと評されている。"},
+        {e:22,t:"Georgia On My Mind",src:"live25b",who:"伊藤亜希レポート",note:"平原綾香×黒沢の再演。レポートでは、平原のサックスが新たな風を吹かせ、黒沢のボーカルがその風に乗っていく演奏だったと描写されている。"},
+        {e:22,t:"ロマン",src:"live25b",who:"黒沢薫",note:"平原×黒沢×中西の再演。黒沢は初回放送と比べて「少しだけ中西のハモリが増えている」とコメントし、レポートは初回を知る視聴者には再会、観客には進化形として提示された1曲だと伝えている。"},
+        {e:26,t:"帰ろう",src:"day26",who:"中西アルノ",note:"THE LIVE 2026昼公演で黒沢がアカペラ始まりで歌った際、中西は「以前の収録で聴いた時よりも景色が見えた。言葉を大切に届けたい気持ちが強かったからだと思う」とインタビューで語った。"},
+        {e:28,t:"見上げてごらん夜の星を",src:"day26",who:"松崎しげる・中西アルノ",note:"THE LIVE 2026昼公演で松崎×中西が再演。松崎は「ピアノの音に歌い手も自然と引き寄せられていく」と語り、中西は間奏で松崎が離れていき焦ったエピソードを明かして笑いを誘った。松崎は自身の声と中西の透き通る声の対比にも言及した。"},
+        {e:31,t:"WINDING ROAD",src:"pr31",who:"黒沢薫・中西アルノ",note:"三声の原曲を二声で歌う構成。黒沢はインタビューで、拍が狭まるギミックや、二声でも三声に聴こえるよう音を取捨選択した工夫、「すぐ分かるハーモニー」を狙ってオクターブを変えたことなどを詳しく語っている。"},
+        {e:31,t:"点描の唄",src:"pr31",who:"中西アルノ",note:"中西はインタビューで、歌詞に合わせることを意識し、最後のフレーズを「願いであり、叫びであり、祈り」だと解釈して歌ったと語った。収録では「どっちがメロでどっちがハモリか分からなくなる経験をした曲」とも紹介された。"},
+        {e:31,t:"壊れかけのRadio",src:"pr31",who:"中西アルノ・黒沢薫",note:"中西が黒沢へリクエスト。インタビューで中西は「繊細で感情的で、本当に景色が見えた」と感想を語り、黒沢は叙情的な歌詞の情景を浮かばせ、最後は生の感情に持っていく歌い方を考えたと明かした。"},
+        {e:31,t:"On My Own",src:"pr31",who:"黒沢薫・中西アルノ",note:"黒沢が「いちファンとして」今の中西に歌ってほしいと選んだ再演曲。黒沢は英語でも世界観と情景が見えたことを評価し、中西はエポニーヌの気持ちの理解を細かく詰めて、自分がエポニーヌになった気持ちで歌ったと語った。"},
+        {e:31,t:"世界はそれを愛と呼ぶんだぜ",src:"pr31",who:"黒沢薫・中西アルノ",note:"観客参加の「会場セッション」のために中西が提案した選曲。他の候補が合わない中で中西が挙げ、全員が納得した経緯を黒沢がインタビューで明かしている。中西のスポークンワードからシャウトへの流れも話題になった。"},
+        {e:32,t:"愛のレンタル",src:"day26",who:"中西アルノ・安本彩花",note:"THE LIVE 2026昼公演のレポートで、中西が真山・安本の歌唱を「アイドルとアーティストのおいしいところを取った感じ」と評し、安本が中西の上品さをモニターで見て学んでいたと返すやり取りが紹介されている。"},
+        {e:32,t:"輝きだして走ってく",src:"day26",who:"伊藤亜希レポート",note:"真山りか×黒沢のリバイバルセッション。レポートでは、真っすぐに言葉を届ける真山に黒沢の豊かな声が応え、楽曲のエネルギーが広がったと描写されている。"},
+        {e:32,t:"SCHOOL DAYS",src:"day26",who:"中西アルノ・安本彩花",note:"中西はピアノソロからバトンをもらうような歌い出しで「3人で歌で会話している感じ。これが音楽の良さだと思った」とコメント。安本は「このままデビューしませんか？」と話して会場を沸かせた（レポート）。"},
+        {e:32,t:"帰ろう",src:"day26",who:"黒沢薫・中西アルノ",note:"黒沢が選曲理由として、令和のヒットメーカーの曲を歌いたいことと楽曲への共感を語った。終演後インタビューでは冒頭のアカペラが話題になり、中西は以前の収録版より景色が見えたと評した。"},
+        {e:32,t:"見上げてごらん夜の星を",src:"day26",who:"松崎しげる・中西アルノ",note:"松崎は「ピアノの音に歌い手も自然と引き寄せられていく」と語り、中西は隣の松崎が突然離れて焦ったことを明かした。松崎は2人の声の対比に言及し、黒沢はそれこそセッションの醍醐味だとうなずいた（レポート）。"},
+        {e:32,t:"怪獣の花唄",src:"day26",who:"中西アルノ",note:"全員セッションの選曲者は中西。ゲスト3人の声を聴いて「なんてパワー、怪獣みたいだ」と思ったことが理由だとレポートで明かされ、中西自身が歌い出しやパートを組み立てていく即興セッションの様子も詳しく伝えられている。"},
+        {e:32,t:"獣ゆく細道",src:"day26",who:"黒沢薫・中西アルノ",note:"終演後インタビューの中心テーマ。黒沢は間奏から原曲テンポに戻すアレンジと、自身のEP『Singaholic』版を踏まえて中西へ歌い方のリクエストをした経緯を語り、複雑なハーモニーでも何も気にせず歌える信頼関係に触れた。中西は今回は椎名林檎的な「つかみどころのなさ」のエッセンスを取り入れたいと考えたと明かした。"},
+        {e:33,t:"Isn't She Lovely",src:"night21",who:"伊藤亜希レポート",note:"K×黒沢のセッション。レポートでは、Kが歌いながらキーボードとハーモニカの演奏まで披露したことが伝えられている。"},
+        {e:33,t:"Die With A Smile",src:"night21",who:"中西アルノ・黒沢薫・K",note:"中西にとってターニングポイントの曲。収録時は「大変だったが、やったから自分が変われた」と振り返り、黒沢はこの曲以降に中西の声量が増えたと発言。Kも中西の成長に驚いたと賞賛した。黒沢は収録時に喉の調子でファルセットにした悔しさがあり、ライブではちゃんと歌えたと明かしている（レポート）。"},
+        {e:33,t:"丸の内サディスティック",src:"night21",who:"中西アルノ・黒沢薫",note:"第1回で歌った原点の曲を自ら再選曲。「前に歌った曲を歌うのはハードルが高いが、自分が変わったことを自分で理解するために選んだ」と中西。黒沢は再演で中西の引き出しが増える発見の喜びを語った（レポート）。"},
+        {e:33,t:"Echoes",src:"night21",who:"家入レオ",note:"家入自身の楽曲。レポートでは「今までを全力で生きてきたからこそ今が輝くし、そうならなかったらまたここから始めればいい」という思いで制作した曲だと紹介され、中西は「こういう声を好きになったんだと思い出した」とコメントした。"},
+        {e:33,t:"歌うたいのバラッド",src:"night21",who:"家入レオ・黒沢薫",note:"家入×黒沢の再演。家入は同曲を「ハートで歌っていいと教えてくれる曲」と語り、黒沢は「これは我慢しなければいけない曲」と、あえて表現を抑えて終盤の重なりのカタルシスを生む組み立てを解説した（レポート）。"},
+        {e:33,t:"鱗（うろこ）",src:"night21",who:"黒沢薫・家入レオ・中西アルノ",note:"終演後インタビューで、家入×中西の声の共鳴がハウリング一歩手前の響きだったと話題に。黒沢は「中西が『まだ足りない』と思っていたところが全部OKになっていた」と評した。家入は歌唱時に「2人で魚になって会場をすり抜ける」感覚だったとコメントしている。"},
+        {e:33,t:"I'll Be There",src:"night21",who:"黒沢薫・中西アルノ",note:"その場で一から作り上げるセッションとして終演後インタビューでも話題に。黒沢の指示が飛ぶ久々の緊張感について中西は「あの感じは本当に久しぶりだった」と笑って振り返った。Kは忘れられない緊張感だったとコメントしている。"},
+        {e:33,t:"世界はそれを愛と呼ぶんだぜ",src:"night21",who:"黒沢薫・中西アルノ",note:"終演後インタビューの冒頭テーマ。客席の歓声と歌声で黒沢が歌に入れないかと思ったほどの一体感だったといい、2人とも「ここで声が終わってもいい／自分が尽きてもいい気持ちでぶつかった」と語っている。中西は聴き手が気持ちを拾ってくれる信頼があったとも話した。"}
+      ];
+      var IV_MAP = {};
+      INTERVIEWS.forEach(function(iv){ IV_MAP[iv.e + "|" + iv.t] = iv; });
+      function ivFor(e, t){ return IV_MAP[e + "|" + t] || null; }
+      function ivHTML(iv){
+        var src = IV_SOURCES[iv.src];
+        return '<div class="iv-note"><span class="iv-k">INTERVIEW ― ' + esc(iv.who) + '</span>' + esc(iv.note) + ' <a href="' + src.url + '" target="_blank" rel="noopener">出典：' + esc(src.label) + ' →</a></div>';
+      }
       var EP_BY_NUM = {};
       EPISODES.forEach(function(ep){ EP_BY_NUM[ep[0]] = ep; });
       function fmtDate(d){
@@ -668,6 +774,7 @@
 
       // ===== Hero stat =====
       document.getElementById("statSongs").textContent = SONGS.length + "曲";
+      document.getElementById("statIv").textContent = INTERVIEWS.length + "曲";
 
       // ===== Countdown to complete edition =====
       (function(){
@@ -702,7 +809,8 @@
           if (EP_NOTES[ep[0]]) body += '<p class="note">' + esc(EP_NOTES[ep[0]]) + '</p>';
           if (songs.length) {
             body += '<ul>' + songs.map(function(s){
-              return '<li><span class="t">' + esc(s.t) + '</span><span class="o">' + esc(s.o) + '</span><span class="s">' + esc(s.s) + '</span></li>';
+              var iv = ivFor(s.e, s.t);
+              return '<li><span class="t">' + esc(s.t) + '</span><span class="o">' + esc(s.o) + '</span><span class="s">' + esc(s.s) + '</span>' + (iv ? ivHTML(iv) : "") + '</li>';
             }).join("") + '</ul>';
           }
           html += '<details class="ep"><summary><span class="num">' + ep[0] + '</span><span class="main"><span class="guest">' + esc(guest) + '</span>' + tag + '</span><span class="date">' + fmtDate(ep[1]) + '</span><span class="plus">+</span></summary><div class="songs">' + body + '</div></details>';
@@ -723,7 +831,8 @@
         var songs = songsOf(info.ep);
         setBox.innerHTML = '<p style="margin:12px 0 2px;font-weight:900;font-size:.95rem">' + esc(info.label) + '</p><ol>' +
           songs.map(function(s){
-            return '<li><div><span class="t">' + esc(s.t) + '</span><span class="o">' + esc(s.o) + '</span></div><span class="s">' + esc(s.s) + '</span></li>';
+            var iv = ivFor(s.e, s.t);
+            return '<li><div><span class="t">' + esc(s.t) + '</span><span class="o">' + esc(s.o) + '</span></div><span class="s">' + esc(s.s) + '</span>' + (iv ? ivHTML(iv) : "") + '</li>';
           }).join("") + '</ol>';
         document.getElementById("tabDay").setAttribute("aria-selected", key === "day" ? "true" : "false");
         document.getElementById("tabNight").setAttribute("aria-selected", key === "night" ? "true" : "false");
@@ -748,16 +857,18 @@
           if (!matchFilter(s)) return false;
           if (!q) return true;
           var ep = EP_BY_NUM[s.e];
-          var hay = (s.t + " " + s.o + " " + s.s + " " + (ep ? ep[2] : "")).toLowerCase();
+          var iv = ivFor(s.e, s.t);
+          var hay = (s.t + " " + s.o + " " + s.s + " " + (ep ? ep[2] : "") + " " + (iv ? iv.note + " " + iv.who : "")).toLowerCase();
           return hay.indexOf(q) !== -1;
         }).slice().reverse();
         archCount.textContent = rows.length + "曲を表示中（全" + SONGS.length + "曲収録）";
         if (!rows.length) { archList.innerHTML = '<p class="empty">該当する楽曲が見つかりませんでした。検索語を変えてみてください。</p>'; return; }
         archList.innerHTML = rows.map(function(s){
           var ep = EP_BY_NUM[s.e];
+          var iv = ivFor(s.e, s.t);
           return '<div class="song' + (s.c === "live" ? " live" : "") + '"><span class="epno">#' + s.e + '</span>' +
             '<div class="mid"><span class="t">' + esc(s.t) + '</span> <span class="o">' + esc(s.o) + '</span></div>' +
-            '<div class="rt"><span class="s">' + esc(s.s) + '</span><br /><span class="cat">' + CAT_LABEL[s.c] + ' ・ ' + (ep ? fmtDate(ep[1]) : "") + '</span></div></div>';
+            '<div class="rt"><span class="s">' + esc(s.s) + '</span><br /><span class="cat">' + CAT_LABEL[s.c] + ' ・ ' + (ep ? fmtDate(ep[1]) : "") + '</span></div>' + (iv ? ivHTML(iv) : "") + '</div>';
         }).join("");
       }
       renderArchive();
@@ -769,6 +880,24 @@
           renderArchive();
         });
       });
+
+      // ===== Interviews section =====
+      (function(){
+        var list = document.getElementById("ivList");
+        var count = document.getElementById("ivCount");
+        var sorted = INTERVIEWS.slice().sort(function(a, b){ return b.e - a.e; });
+        count.textContent = sorted.length + "件の紐づけ（全" + SONGS.length + "曲中）を新しい放送回順に表示中";
+        list.innerHTML = sorted.map(function(iv){
+          var song = null;
+          SONGS.forEach(function(s){ if (s.e === iv.e && s.t === iv.t) song = s; });
+          var ep = EP_BY_NUM[iv.e];
+          var src = IV_SOURCES[iv.src];
+          return '<article class="iv-card' + (song && song.c === "live" ? " live" : "") + '"><div class="top"><span class="epno">#' + iv.e + '</span><h3>' + esc(iv.t) + '</h3><span class="who">' + esc(iv.who) + '</span></div>' +
+            '<p>' + esc(iv.note) + '</p>' +
+            '<p style="margin:0 0 8px;font-size:.82rem">' + (ep ? esc(ep[2]) + ' ・ ' + fmtDate(ep[1]) : "") + (song ? ' ・ 歌唱：' + esc(song.s) : "") + '</p>' +
+            '<a class="src" href="' + src.url + '" target="_blank" rel="noopener">出典：' + esc(src.label) + ' →</a></article>';
+        }).join("");
+      })();
 
       // ===== Add-memo form =====
       var addOut = document.getElementById("addOut");
